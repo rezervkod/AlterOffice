@@ -111,20 +111,6 @@ void HelpBackendDb::addEntry(::rtl::OUString const & url, Data const & data)
             doc->createTextNode(data.dataUrl), UNO_QUERY_THROW);
         dataNode->appendChild(dataValue);
 
-//         writeSimpleList(
-//             data.implementationNames,
-//             OUSTR("implementation-names"),
-//             OUSTR("name"),
-//             componentNode);
-
-//         writeVectorOfPair(
-//             data.singletons,
-//             OUSTR("singletons"),
-//             OUSTR("item"),
-//             OUSTR("key"),
-//             OUSTR("value"),
-//             componentNode);
-
         save();
     }
     catch(css::uno::Exception &)
@@ -166,16 +152,6 @@ HelpBackendDb::getEntry(::rtl::OUString const & url)
             Reference<css::xml::dom::XNode> dataUrlVal =
                 xpathApi->selectSingleNode(aNode, sExprDataUrl);
             retData.dataUrl = dataUrlVal->getNodeValue();
-
-//             retData.implementationNames =
-//                 readList(
-//                     aNode, OUSTR("reg:implementation-names"), OUSTR("reg:name"));
-
-//             retData.singletons =
-//                 readVectorOfPair(
-//                     aNode, OUSTR("reg:singletons"), OUSTR("item"), OUSTR("key"),
-//                     OUSTR("value"));
-
         }
         else
         {
