@@ -25,7 +25,9 @@
 #
 #*************************************************************************
 
-include ./solenv/inc/gbuild.mk
+GBUILDDIR := $(SOLARENV)/gbuild
+include $(GBUILDDIR)/gbuild.mk
+
 
 include $(foreach module,\
 	framework \
