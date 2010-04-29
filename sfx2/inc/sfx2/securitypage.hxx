@@ -28,6 +28,7 @@
 #define _SECURITYPAGE_HXX_
 
 #include "sfx2/tabdlg.hxx"
+#include "sfx2/htmlmode.hxx"
 
 #include <memory>
 
