@@ -32,10 +32,6 @@
 #define INCLUDED_DP_EXECUTABLEBACKENDDB_HXX
 
 #include "rtl/ustring.hxx"
-#include "rtl/string.hxx"
-#include <vector>
-#include <list>
-#include "boost/optional.hpp"
 #include "dp_backenddb.hxx"
 
 namespace css = ::com::sun::star;
@@ -44,13 +40,6 @@ namespace com { namespace sun { namespace star {
         namespace uno {
         class XComponentContext;
         }
-        namespace xml { namespace dom {
-            class XDocument;
-            class XNode;
-        }}
-        namespace xml { namespace xpath {
-            class XXPathAPI;
-        }}
 }}}
 
 namespace dp_registry {
@@ -63,7 +52,7 @@ namespace executable {
 
 <?xml version="1.0"?>
  */
-class ExecutableBackendDb: public dp_registry::backend::BackendDb
+class ExecutableBackendDb: public dp_registry::backend::RegisteredDb
 {
 protected:
     virtual ::rtl::OUString getDbNSName();
@@ -72,14 +61,13 @@ protected:
 
     virtual ::rtl::OUString getRootElementName();
 
+    virtual ::rtl::OUString getKeyElementName();
+
 public:
 
     ExecutableBackendDb( css::uno::Reference<css::uno::XComponentContext> const &  xContext,
                         ::rtl::OUString const & url);
 
-    void addEntry(::rtl::OUString const & url);
-    void removeEntry(::rtl::OUString const & url);
-    bool getEntry(::rtl::OUString const & url);
 };
 
 

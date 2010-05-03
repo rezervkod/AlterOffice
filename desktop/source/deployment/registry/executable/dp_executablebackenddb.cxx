@@ -32,13 +32,8 @@
 #include "precompiled_desktop.hxx"
 
 #include "rtl/string.h"
-#include "rtl/bootstrap.hxx"
-#include "cppuhelper/exc_hlp.hxx"
 #include "com/sun/star/uno/XComponentContext.hpp"
-#include "com/sun/star/xml/dom/XDocumentBuilder.hpp"
-#include "com/sun/star/xml/xpath/XXPathAPI.hpp"
 #include "dp_misc.h"
-
 #include "dp_executablebackenddb.hxx"
 
 
@@ -49,6 +44,7 @@ using ::rtl::OUString;
 #define EXTENSION_REG_NS "http://openoffice.org/extensionmanager/executable-registry/2010"
 #define NS_PREFIX "exe"
 #define ROOT_ELEMENT_NAME "executable-backend-db"
+#define ENTRY_NAME "executable"
 
 namespace dp_registry {
 namespace backend {
@@ -56,7 +52,7 @@ namespace executable {
 
 ExecutableBackendDb::ExecutableBackendDb(
     Reference<XComponentContext> const &  xContext,
-    ::rtl::OUString const & url):BackendDb(xContext, url)
+    ::rtl::OUString const & url):RegisteredDb(xContext, url)
 {
 
 }
@@ -76,86 +72,9 @@ OUString ExecutableBackendDb::getRootElementName()
     return OUSTR(ROOT_ELEMENT_NAME);
 }
 
-void ExecutableBackendDb::addEntry(::rtl::OUString const & url)
+OUString ExecutableBackendDb::getKeyElementName()
 {
-    try{
-
-        const OUString sNameSpace = getDbNSName();
-        const OUString sPrefix = getNSPrefix();
-        Reference<css::xml::dom::XDocument> doc = getDocument();
-        Reference<css::xml::dom::XNode> root = doc->getFirstChild();
-
-#if    OSL_DEBUG_LEVEL > 0
-        //There must not be yet an entry with the same url
-        OUString sExpression(
-            sPrefix + OUSTR(":executable[@url = \"") + url + OUSTR("\"]"));
-        Reference<css::xml::dom::XNode> _extensionNode =
-            getXPathAPI()->selectSingleNode(root, sExpression);
-        OSL_ASSERT(! _extensionNode.is());
-#endif
-        Reference<css::xml::dom::XElement> helpElement(
-            doc->createElementNS(sNameSpace, sPrefix +  OUSTR(":executable")));
-
-        helpElement->setAttribute(OUSTR("url"), url);
-
-        Reference<css::xml::dom::XNode> helpNode(
-            helpElement, UNO_QUERY_THROW);
-        root->appendChild(helpNode);
-
-//         Reference<css::xml::dom::XNode> dataNode(
-//             doc->createElementNS(sNameSpace, sPrefix + OUSTR(":data-url")),
-//             UNO_QUERY_THROW);
-//         helpNode->appendChild(dataNode);
-
-//         Reference<css::xml::dom::XNode> dataValue(
-//             doc->createTextNode(data.dataUrl), UNO_QUERY_THROW);
-//         dataNode->appendChild(dataValue);
-
-        save();
-    }
-    catch(css::uno::Exception &)
-    {
-        Any exc( ::cppu::getCaughtException() );
-        throw css::deployment::DeploymentException(
-            OUSTR("Extension Manager: failed to write data entry in backend db: ") +
-            m_urlDb, 0, exc);
-    }
-}
-
-void ExecutableBackendDb::removeEntry(::rtl::OUString const & url)
-{
-    OUString sExpression(
-        OUSTR(NS_PREFIX) + OUSTR(":executable[@url = \"") + url + OUSTR("\"]"));
-    removeElement(sExpression);
-}
-
-bool ExecutableBackendDb::getEntry(::rtl::OUString const & url)
-{
-    try
-    {
-        const OUString sPrefix = getNSPrefix();
-        const OUString sExpression(
-            sPrefix + OUSTR(":executable[@url = \"") + url + OUSTR("\"]"));
-        Reference<css::xml::dom::XDocument> doc = getDocument();
-        Reference<css::xml::dom::XNode> root = doc->getFirstChild();
-
-        Reference<css::xml::xpath::XXPathAPI> xpathApi = getXPathAPI();
-        //find the extension element that is to be removed
-        Reference<css::xml::dom::XNode> aNode =
-            xpathApi->selectSingleNode(root, sExpression);
-        if (!aNode.is())
-        {
-            return false;
-        }
-        return true;
-    }
-    catch(css::uno::Exception &)
-    {
-        Any exc( ::cppu::getCaughtException() );
-        throw css::deployment::DeploymentException(
-            OUSTR("Extension Manager: failed to read data entry in backend db: ") +
-            m_urlDb, 0, exc);
-    }
+    return OUSTR(ENTRY_NAME);
 }
 
 
