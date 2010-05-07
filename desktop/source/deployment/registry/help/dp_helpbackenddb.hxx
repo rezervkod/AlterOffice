@@ -32,8 +32,6 @@
 #define INCLUDED_DP_HELPBACKENDDB_HXX
 
 #include "rtl/ustring.hxx"
-#include "rtl/string.hxx"
-#include <vector>
 #include <list>
 #include "boost/optional.hpp"
 #include "dp_backenddb.hxx"
@@ -44,13 +42,6 @@ namespace com { namespace sun { namespace star {
         namespace uno {
         class XComponentContext;
         }
-        namespace xml { namespace dom {
-            class XDocument;
-            class XNode;
-        }}
-        namespace xml { namespace xpath {
-            class XXPathAPI;
-        }}
 }}}
 
 namespace dp_registry {
