@@ -34,6 +34,7 @@ $(eval $(call gb_Module_add_targets,tools,\
     Executable_sspretty \
     Library_tl \
     Package_inc \
+    StaticLibrary_ooopathutils \
 ))
 
 # TODO:
@@ -45,8 +46,6 @@ $(eval $(call gb_Module_add_targets,tools,\
 #COPY tools/unxlngx6.pro/lib/libbtstrp.a unxlngx6.pro/lib/libbtstrp.a
 #COPY tools/unxlngx6.pro/lib/libstdstrm.a unxlngx6.pro/lib/libstdstrm.a
 #COPY tools/unxlngx6.pro/lib/stdstrm.lib unxlngx6.pro/lib/stdstrm.lib
-#COPY tools/unxlngx6.pro/obj/pathutils.obj unxlngx6.pro/lib/pathutils-obj.obj
-#COPY tools/unxlngx6.pro/slo/pathutils.obj unxlngx6.pro/lib/pathutils-slo.obj
 
 #todo: link tools dynamically everywhere
 #todo: ALWAYSDBGFLAG etc.
