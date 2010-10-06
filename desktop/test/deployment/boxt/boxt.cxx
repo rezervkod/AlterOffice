@@ -187,17 +187,6 @@ css::uno::Reference< css::uno::XInterface > SAL_CALL dummy(
     return css::uno::Reference< css::uno::XInterface >();
 }
 
-rtl::OUString SAL_CALL getImplementationName() {
-    return rtl::OUString(
-        RTL_CONSTASCII_USTRINGPARAM("com.sun.star.comp.test.deployment.boxt"));
-}
-
-css::uno::Sequence< rtl::OUString > SAL_CALL getSupportedServiceNames() {
-    rtl::OUString name(
-        RTL_CONSTASCII_USTRINGPARAM("com.sun.star.test.deployment.boxt"));
-    return css::uno::Sequence< rtl::OUString >(&name, 1);
-}
-
 css::uno::Reference< css::lang::XSingleComponentFactory > SAL_CALL
 createFactory(
     cppu::ComponentFactoryFunc, rtl::OUString const &,
