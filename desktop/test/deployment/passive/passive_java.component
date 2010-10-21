@@ -31,4 +31,8 @@
   <implementation name="com.sun.star.comp.test.deployment.passive_java">
     <service name="com.sun.star.test.deployment.passive_java"/>
   </implementation>
+  <implementation
+      name="com.sun.star.comp.test.deployment.passive_java_singleton">
+    <singleton name="com.sun.star.test.deployment.passive_java_singleton"/>
+  </implementation>
 </component>
