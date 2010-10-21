@@ -34,7 +34,4 @@
   <m:file-entry
       m:media-type="application/vnd.sun.star.uno-components"
       m:full-path="uno.components"/>
-<!--  <m:file-entry
-      m:media-type="application/vnd.sun.star.uno-component;type=Python"
-      m:full-path="passive_python.py"/> -->
 </m:manifest>
