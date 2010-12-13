@@ -32,24 +32,6 @@ endif
 GBUILDDIR := $(SOLARENV)/gbuild
 include $(GBUILDDIR)/gbuild.mk
 
-
-include $(foreach module,\
-	framework \
-	sfx2 \
-	svl \
-	svtools \
-	xmloff \
-	sw \
-	toolkit \
-	tools \
-,$(SRCDIR)/$(module)/prj/target_module_$(module).mk)
-
-all : $(foreach module,$(gb_Module_ALLMODULES),$(call gb_Module_get_target,$(module)))
-	$(call gb_Helper_announce,Completed all modules.)
-
-clean : $(foreach module,$(gb_Module_ALLMODULES),$(call gb_Module_get_clean_target,$(module)))
-	$(call gb_Helper_announce,all modules cleaned.)
-
-.DEFAULT_GOAL := all
+$(eval $(call gb_Module_make_global_targets,ooo))
 
 # vim: set noet sw=4 ts=4:
