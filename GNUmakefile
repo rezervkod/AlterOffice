@@ -25,14 +25,10 @@
 #
 #*************************************************************************
 
-ifeq ($(strip $(SOLARENV)),)
-$(error No environment set)
-endif
-
-GBUILDDIR := $(SOLARENV)/gbuild
+include $(dir $(firstword $MAKEFILE_LIST))/SourcePaths.mk
 include $(GBUILDDIR)/gbuild.mk
 
-$(eval $(call gb_Module_make_global_targets,Module_ooo.mk))
+$(eval $(call gb_Module_make_global_targets,$(SRCDIR)/Module_ooo.mk))
 
 include $(foreach repo,$(filter-out $(SRCDIR),$(gb_REPOS)),$(repo)/$(notdir $(firstword $(MAKEFILE_LIST))))
 
