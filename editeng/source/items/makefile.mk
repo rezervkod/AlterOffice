@@ -53,6 +53,7 @@ EXCEPTIONSFILES= \
         $(SLO)$/bulitem.obj \
         $(SLO)$/flditem.obj \
         $(SLO)$/frmitems.obj \
+        $(SLO)$/borderline.obj \
         $(SLO)$/itemtype.obj \
         $(SLO)$/numitem.obj \
         $(SLO)$/paperinf.obj \
