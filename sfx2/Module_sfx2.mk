@@ -32,6 +32,7 @@ $(eval $(call gb_Module_add_targets,sfx2,\
     Library_sfx \
     Package_inc \
     Package_sdi \
+    TestFixture_metadatable \
 ))
 
 ifeq ($(OS),LINUX)
