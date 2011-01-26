@@ -32,6 +32,7 @@ $(eval $(call gb_Module_add_targets,vcl,\
     Library_vcl \
     Package_inc \
     StaticLibrary_vclmain \
+    AllLangResTarget_vcl \
 ))
 
 ifeq ($(GUIBASE),unx)
