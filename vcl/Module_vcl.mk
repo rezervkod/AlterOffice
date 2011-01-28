@@ -59,5 +59,11 @@ $(eval $(call gb_Module_add_targets,vcl,\
 endif
 endif
 
+ifeq ($(GUIBASE),aqua)
+$(eval $(call gb_Module_add_targets,vcl,\
+    Package_osx \
+))
+endif
+
 
 # vim: set noet sw=4 ts=4:
