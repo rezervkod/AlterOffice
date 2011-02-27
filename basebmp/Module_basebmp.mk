@@ -32,4 +32,9 @@ $(eval $(call gb_Module_add_targets,basebmp,\
 	Package_inc \
 ))
 
+$(eval $(call gb_Module_add_check_targets,basebmp,\
+	CppunitTest_basebmp \
+))
+
+
 # vim: set noet sw=4 ts=4:
