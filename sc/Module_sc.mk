@@ -33,3 +33,9 @@ $(eval $(call gb_Module_add_targets,sc,\
         Package_xml \
 ))
 
+$(eval $(call gb_Module_add_check_targets,sc,\
+	CppunitTest_sc_ucalc \
+	Package_qa_unit \
+))
+
+
