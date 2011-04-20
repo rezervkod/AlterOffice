@@ -27,6 +27,18 @@
 
 $(eval $(call gb_Module_Module,sd))
 
+$(eval $(call gb_Module_add_targets,sd,\
+    CppUnitTest_sd_uimpress \
+    Library_sd \
+    Library_sdd \
+    Library_sdfilt \
+    Library_sdui \
+    Package_inc \
+    Package_qa_unit \
+    Package_uiconfig \
+    Package_xml \
+))
+
 $(eval $(call gb_Module_add_subsequentcheck_targets,sd,\
     JunitTest_sd_unoapi \
 ))
