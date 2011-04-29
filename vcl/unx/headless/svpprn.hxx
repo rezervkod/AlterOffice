@@ -33,7 +33,7 @@
 
 #include "printergfx.hxx"
 #include "printerjob.hxx"
-#include "salprn.hxx"
+#include <unx/salprn.h>
 
 #include "vclpluginapi.h"
 
