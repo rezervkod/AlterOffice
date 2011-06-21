@@ -13,7 +13,7 @@
  * License.
  *
  * The Initial Developer of the Original Code is Tor Lillqvist <tml@iki.fi>
- * Portions created by the Initial Developer are Copyright (C) 2010 the
+ * Portions created by the Initial Developer are Copyright (C) 2011 the
  * Initial Developer. All Rights Reserved.
  *
  * For minor contributions see the git repository.
@@ -25,12 +25,12 @@
  * instead of those above.
  */
 
-#ifndef _SV_SVSYS_H
-#define _SV_SVSYS_H
+#ifndef _VCL_IOS_SVSYS_H
+#define _VCL_IOS_SVSYS_H
 
 
 // ?
 
-#endif // _SV_SVSYS_H
+#endif // _VCL_IOS_SVSYS_H
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
