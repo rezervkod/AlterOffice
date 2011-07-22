@@ -30,9 +30,13 @@ $(eval $(call gb_Executable_Executable,svidl))
 $(eval $(call gb_Executable_set_include,svidl,\
 	$$(INCLUDE) \
 	-I$(OUTDIR)/inc/ \
-	-I$(OUTDIR)/inc/offuh/ \
 	-I$(SRCDIR)/idl/inc/pch \
 	-I$(SRCDIR)/idl/inc \
+))
+
+$(eval $(call gb_Executable_add_api,svidl,\
+    offapi \
+    udkapi \
 ))
 
 $(eval $(call gb_Executable_add_defs,svidl,\
