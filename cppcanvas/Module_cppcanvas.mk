@@ -29,6 +29,7 @@ $(eval $(call gb_Module_Module,cppcanvas))
 
 $(eval $(call gb_Module_add_targets,cppcanvas,\
 	Library_cppcanvas \
+	Library_mtfrenderer \
 	Package_inc \
 ))
 
