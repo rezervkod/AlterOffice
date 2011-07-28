@@ -30,31 +30,19 @@
 #ifndef _SV_SALSYS_H
 #define _SV_SALSYS_H
 
-#include <vcl/sv.h>
-#include <osl/mutex.hxx>
-#include <osl/thread.hxx>
 #include <salsys.hxx>
 #include <vclpluginapi.h>
-
 #include <list>
 
-class VCLPLUG_GEN_PUBLIC X11SalSystem : public SalSystem
+class VCLPLUG_GEN_PUBLIC UnxSalSystem : public SalSystem
 {
-public:
-    X11SalSystem() {}
-    virtual ~X11SalSystem();
-
-    // overload pure virtual methods
-    virtual unsigned int GetDisplayScreenCount();
-    virtual bool IsMultiDisplay();
-    virtual unsigned int GetDefaultDisplayNumber();
-    virtual Rectangle GetDisplayScreenPosSizePixel( unsigned int nScreen );
-    virtual Rectangle GetDisplayWorkAreaPosSizePixel( unsigned int nScreen );
-    virtual rtl::OUString GetScreenName( unsigned int nScreen );
+ public:
+    UnxSalSystem();
+    virtual ~UnxSalSystem();
     virtual int ShowNativeDialog( const String& rTitle,
                                   const String& rMessage,
                                   const std::list< String >& rButtons,
-                                  int nDefButton );
+                                  int nDefButton ) = 0;
     virtual int ShowNativeMessageBox( const String& rTitle,
                                       const String& rMessage,
                                       int nButtonCombination,
