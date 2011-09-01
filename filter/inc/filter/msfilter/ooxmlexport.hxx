@@ -39,6 +39,7 @@
 class MSFILTER_DLLPUBLIC OoxmlFormulaExportBase
 {
 public:
+    OoxmlFormulaExportBase();
     virtual void writeFormulaOoxml( ::sax_fastparser::FSHelperPtr m_pSerializer, oox::core::OoxmlVersion version ) = 0;
 };
 
