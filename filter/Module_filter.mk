@@ -24,8 +24,31 @@ $(eval $(call gb_Module_add_targets,filter,\
 	Jar_XSLTFilter \
 	Jar_XSLTValidate \
 	Library_PptImporter \
+	Library_egi \
+	Library_eme \
+	Library_epb \
+	Library_epg \
+	Library_epp \
+	Library_eps \
+	Library_ept \
+	Library_era \
+	Library_eti \
+	Library_exp \
+	Library_filterconfig \
 	Library_filtertracer \
 	Library_flash \
+	Library_icd \
+	Library_icg \
+	Library_idx \
+	Library_ime \
+	Library_ipb \
+	Library_ipd \
+	Library_ips \
+	Library_ipt \
+	Library_ipx \
+	Library_ira \
+	Library_itg \
+	Library_iti \
 	Library_msfilter \
 	Library_pdffilter \
 	Library_placeware \
@@ -33,6 +56,8 @@ $(eval $(call gb_Module_add_targets,filter,\
 	Library_t602filter \
 	Library_xmlfa \
 	Library_xmlfd \
+	Library_xsltdlg \
+	Library_xsltfilter \
 	Package_inc \
 	Package_docbook \
 	Package_xslt \
