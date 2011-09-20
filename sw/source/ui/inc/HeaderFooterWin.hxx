@@ -45,16 +45,19 @@ class SwHeaderFooterWin : public MenuButton
     bool                  m_bIsHeader;
     bool                  m_bReadonly;
     PopupMenu*            m_pPopupMenu;
+    Window*               m_pLine;
 
 public:
     SwHeaderFooterWin( SwEditWin* pEditWin, const SwPageFrm* pPageFrm, bool bHeader );
     ~SwHeaderFooterWin( );
 
-    void SetOffset( Point aOffset );
+    void SetOffset( Point aOffset, long nXLineStart, long nXLineEnd );
 
     virtual void Paint( const Rectangle& rRect );
     virtual void MouseButtonDown( const MouseEvent& rMEvt );
     virtual void Select( );
+
+    void ShowAll( bool bShow );
 
     bool IsHeader() { return m_bIsHeader; };
     bool IsEmptyHeaderFooter( );
