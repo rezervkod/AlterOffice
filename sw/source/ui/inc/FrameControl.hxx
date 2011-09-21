@@ -28,8 +28,8 @@
 #ifndef _FRAMECONTROL_HXX
 #define _FRAMECONTROL_HXX
 
-#include <edtwin.hxx>
-#include <frame.hxx>
+class SwEditWin;
+class SwFrm;
 
 /** Class representing a control linked to a SwFrm.
   */
