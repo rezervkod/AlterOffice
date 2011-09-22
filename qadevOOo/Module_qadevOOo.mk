@@ -28,6 +28,13 @@
 
 $(eval $(call gb_Module_Module,qadevOOo))
 
+ifeq ($(SOLAR_JAVA),TRUE)
+$(eval $(call gb_Module_add_targets,qadevOOo,\
+	Jar_OOoRunnerLight \
+	Jar_OOoRunner \
+))
+endif
+
 $(eval $(call gb_Module_add_subsequentcheck_targets,qadevOOo,\
     JunitTest_qadevOOo_unoapi \
 ))
