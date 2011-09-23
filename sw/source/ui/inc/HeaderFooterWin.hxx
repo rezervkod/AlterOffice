@@ -29,7 +29,6 @@
 #define _HEADERFOOTERWINDOW_HXX
 
 #include <FrameControl.hxx>
-#include <pagedesc.hxx>
 
 #include <vcl/menubtn.hxx>
 
