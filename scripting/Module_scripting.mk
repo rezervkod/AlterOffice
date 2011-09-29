@@ -29,6 +29,22 @@
 $(eval $(call gb_Module_Module,scripting))
 
 $(eval $(call gb_Module_add_targets,scripting,\
+	$(if $(SOLAR_JAVA),\
+		$(if $(filter $(ENABLE_SCRIPTING_JAVASCRIPT),YES),\
+			Extension_ScriptProviderForJavaScript) \
+		$(if $(filter $(ENABLE_SCRIPTING_BEANSHELL),YES),\
+			Extension_ScriptProviderForBeanShell) \
+		Jar_HelloWorld \
+		Jar_Highlight \
+		Jar_MemoryUsage \
+		Jar_ScriptFramework \
+		Jar_ScriptProviderForBeanShell \
+		Jar_ScriptProviderForJava \
+		Jar_ScriptProviderForJavaScript \
+		Zip_ScriptsJava \
+	) \
+	$(if $(filter $(ENABLE_SCRIPTING_PYTHON),YES),\
+		Extension_ScriptProviderForPython) \
 	Library_basprov \
 	Library_dlgprov \
 	Library_protocolhandler \
@@ -41,7 +57,5 @@ $(eval $(call gb_Module_add_targets,scripting,\
 	Zip_ScriptsJavaScript \
 	Zip_ScriptsPython \
 ))
-#	TODO:
-#	$(if $(SOLAR_JAVA),Zip_ScriptsJava) \
 
 # vim: set noet sw=4 ts=4:
