@@ -27,8 +27,13 @@
  */
 
 #include <oox/export/ooxmlexport.hxx>
+#include <oox/export/starmathimport.hxx>
 
 OoxmlFormulaExportBase::OoxmlFormulaExportBase()
+{
+}
+
+OoxmlFormulaImportBase::OoxmlFormulaImportBase()
 {
 }
 
