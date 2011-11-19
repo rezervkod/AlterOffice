@@ -46,7 +46,8 @@ module com { module sun { module star { module i18n {
     <p> It is derived from
     <type scope="::com::sun::star::i18n">XExtendedCalendar</type> and
     provides additional methods to obtain <type>Calendar2</type> items
-    that include the possessive genitive case month names. </p>
+    that include the possessive genitive case month names and sequences 
+    of <type>CalendarItem2</type> items.. </p>
 
     @since LibreOffice 3.5
  */
@@ -57,10 +58,22 @@ published interface XCalendar3 : com::sun::star::i18n::XExtendedCalendar
     Calendar2   getLoadedCalendar2();
 
     //------------------------------------------------------------------------
-    /** returns a sequence of <type>CalendarItem</type> describing the
+    /** returns a sequence of <type>CalendarItem2</type> describing the
+        day names.
+     */
+    sequence< CalendarItem2 >    getDays2();
+
+    //------------------------------------------------------------------------
+    /** returns a sequence of <type>CalendarItem2</type> describing the
+        month names.
+     */
+    sequence< CalendarItem2 >    getMonths2();
+
+    //------------------------------------------------------------------------
+    /** returns a sequence of <type>CalendarItem2</type> describing the
         genitive case month names.
      */
-    sequence< CalendarItem >    getGenitiveMonths();
+    sequence< CalendarItem2 >    getGenitiveMonths2();
 
 };
 
