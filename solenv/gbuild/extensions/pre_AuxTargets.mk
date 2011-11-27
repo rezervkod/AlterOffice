@@ -49,7 +49,7 @@ fetch: $(SRCDIR)/src.downloaded
 
 $(WORKDIR)/bootstrap:
 	@cd $(SRCDIR) && ./bootstrap
-	@touch $@
+	@mkdir -p $(dir $@) && touch $@
 
 bootstrap: $(WORKDIR)/bootstrap
 
