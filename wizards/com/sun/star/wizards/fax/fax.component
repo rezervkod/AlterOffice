@@ -26,9 +26,10 @@
 *
 **********************************************************************-->
 
-<component loader="com.sun.star.loader.Python"
+<component loader="com.sun.star.loader.Java2"
     xmlns="http://openoffice.org/2010/uno-components">
-  <implementation name="com.sun.star.wizards.fax.CallWizard">
-    <service name="com.sun.star.task.Job"/>
+  <implementation
+      name="com.sun.star.wizards.fax.CallWizard$WizardImplementation">
+    <service name="com.sun.star.wizards.fax.CallWizard"/>
   </implementation>
 </component>
