@@ -26,6 +26,15 @@
 
 $(eval $(call gb_Module_Module,extensions))
 
+$(eval $(call gb_Module_add_targets,extensions,\
+	AllLangResTarget_upd \
+	AllLangResTarget_updchk \
+	Configuration_updchk \
+	Library_updatecheckui \
+	Library_updatefeed \
+	Library_updchk \
+))
+
 $(eval $(call gb_Module_add_check_targets,extensions,\
     CppunitTest_extensions_test_update \
 ))
