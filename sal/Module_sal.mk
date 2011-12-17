@@ -1,4 +1,4 @@
-# -*- Mode: makefile-gmake; tab-width: 4; indent-tabs-mode: t -*-
+# -*- Mode: makefile; tab-width: 4; indent-tabs-mode: t -*-
 # Version: MPL 1.1 / GPLv3+ / LGPLv3+
 #
 # The contents of this file are subject to the Mozilla Public License Version
@@ -28,7 +28,22 @@
 
 $(eval $(call gb_Module_Module,sal))
 
-$(eval $(call gb_Module_add_subsequentcheck_targets,sal,\
+$(eval $(call gb_Module_add_targets,sal,\
+	Executable_cppunittester \
+	$(if $(filter $(CROSS_COMPILING),YES)$(filter $(COM),MSC),, \
+		Executable_typesconfig) \
+	$(if $(filter $(OS),ANDROID), \
+		Library_lo-bootstrap) \
+	Library_sal \
+	Library_sal_textenc \
+	$(if $(filter $(OS),WNT), \
+		Library_uwinapi) \
+	Package_inc \
+	Package_generated \
+	StaticLibrary_salcpprt \
+))
+
+$(eval $(call gb_Module_add_check_targets,sal,\
 	CppunitTest_sal_osl_mutex \
 	CppunitTest_sal_osl_pipe \
 	CppunitTest_sal_osl_profile \
