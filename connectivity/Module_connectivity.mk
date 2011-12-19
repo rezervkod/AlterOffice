@@ -32,6 +32,7 @@ $(eval $(call gb_Module_add_targets,connectivity,\
 	Jar_sdbc_hsqldb \
 	Library_dbtools \
 	Library_sdbc2 \
+	Library_dbpool2 \
 ))
 
 # vim: set noet sw=4 ts=4:
