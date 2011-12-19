@@ -28,6 +28,7 @@
 $(eval $(call gb_Module_Module,connectivity))
 
 $(eval $(call gb_Module_add_targets,connectivity,\
+	AllLangResTarget_connectivity \
 	Package_inc \
 	Package_xml \
 	Jar_sdbc_hsqldb \
