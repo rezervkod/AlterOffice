@@ -37,4 +37,10 @@ $(eval $(call gb_Module_add_targets,connectivity,\
 	Library_dbpool2 \
 ))
 
+ifneq ($(SOLAR_JAVA),)
+$(eval $(call gb_Module_add_targets,connectivity,\
+	Jar_ConnectivityTools \
+))
+endif
+
 # vim: set noet sw=4 ts=4:
