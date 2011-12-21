@@ -37,7 +37,9 @@ ifeq ($(OS),WNT)
 $(eval $(call gb_Module_add_targets,accessibility,\
     Jar_accessibility \
     Jar_uno_accessbridge \
+    Library_java_uno_accessbridge \
     Package_bridge \
+    Package_bridge_inc \
 ))
 endif
 endif
