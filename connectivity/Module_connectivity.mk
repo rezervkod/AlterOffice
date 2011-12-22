@@ -36,6 +36,7 @@ $(eval $(call gb_Module_add_targets,connectivity,\
 	Library_sdbc2 \
 	Library_dbpool2 \
 	Library_calc \
+	Library_odbcbase \
 ))
 
 ifneq ($(SOLAR_JAVA),)
