@@ -44,12 +44,21 @@ $(eval $(call gb_Module_add_targets,connectivity,\
 endif
 
 ifeq ($(GUI),UNX)
+
 ifeq ($(ENABLE_KAB),TRUE)
 $(eval $(call gb_Module_add_targets,connectivity,\
 	Library_kab1 \
 	Library_kabdrv1 \
 ))
 endif
+
+ifeq ($(OS),MACOSX)
+$(eval $(call gb_Module_add_targets,connectivity,\
+	Library_macab1 \
+	Library_macabdrv1 \
+))
+endif
+
 endif
 
 ifeq ($(GUI),WNT)
