@@ -30,11 +30,11 @@ $(eval $(call gb_Module_Module,jvmfwk))
 ifneq ($(SOLAR_JAVA),)
 
 $(eval $(call gb_Module_add_targets,jvmfwk,\
-    JavaClassSet_jreproperties \
     Library_jvmfwk \
     Library_sunjavaplugin \
     Package_inc \
     Package_javavendors \
+    Package_jreproperties \
     Package_rcfiles \
 ))
 
