@@ -35,6 +35,14 @@ $(eval $(call gb_Module_add_targets,ridljar,\
     Zip_ridl \
     Zip_unoloader \
 ))
+
+# unfortunately, these tests depend on qadevOOo, which depends on
+# ridl.jar for build...
+$(eval $(call gb_Module_add_subsequentcheck_targets,ridljar,\
+    JunitTest_typedesc \
+    JunitTest_uno \
+    JunitTest_util \
+))
 endif
 
 # vim:set shiftwidth=4 softtabstop=4 expandtab:
