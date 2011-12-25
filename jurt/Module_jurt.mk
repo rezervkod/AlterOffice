@@ -48,7 +48,9 @@ $(eval $(call gb_Module_add_subsequentcheck_targets,jurt,\
     JunitTest_java_remote \
     JunitTest_remote \
     JunitTest_uno \
+    JunitTest_urp \
     JunitTest_util \
+    Package_test_urp \
 ))
 
 endif
