@@ -41,6 +41,16 @@ $(eval $(call gb_Module_add_targets,jurt,\
 ))
 endif
 
+$(eval $(call gb_Module_add_subsequentcheck_targets,jurt,\
+    JunitTest_bridgefactory \
+    JunitTest_connections \
+    JunitTest_java \
+    JunitTest_java_remote \
+    JunitTest_remote \
+    JunitTest_uno \
+    JunitTest_util \
+))
+
 endif
 
 # vim:set shiftwidth=4 softtabstop=4 expandtab:
