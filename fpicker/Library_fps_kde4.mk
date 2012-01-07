@@ -27,6 +27,10 @@
 
 $(eval $(call gb_Library_Library,fps_kde4))
 
+$(eval $(call gb_Library_add_package_headers,fps_kde4,\
+	fpicker_kde4_moc \
+))
+
 $(eval $(call gb_Library_set_componentfile,fps_kde4,fpicker/source/unx/kde4/fps_kde4))
 
 $(eval $(call gb_Library_add_api,fps_kde4,\
@@ -61,8 +65,4 @@ $(eval $(call gb_Library_add_generated_cxxobjects,fps_kde4,\
 	CustomTarget/fpicker/source/unx/kde4/KDE4FilePicker.moc \
 ))
 
-$(WORKDIR)/CustomTarget/fpicker/source/unx/kde4/KDE4FilePicker.moc.cxx: $(SRCDIR)/fpicker/source/unx/kde4/KDE4FilePicker.hxx
-	mkdir -p $(dir $@)
-	$(MOC4) $< -o $@
-	
 # vim: set noet sw=4 ts=4:
