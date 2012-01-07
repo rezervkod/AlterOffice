@@ -27,6 +27,10 @@
 
 $(eval $(call gb_Executable_Executable,kdefilepicker))
 
+$(eval $(call gb_Executable_add_package_headers,kdefilepicker,\
+	fpicker_kde_moc \
+))
+
 $(eval $(call gb_Executable_add_defs,kdefilepicker,\
 	$(KDE_CFLAGS) \
 ))
@@ -51,9 +55,5 @@ $(eval $(call gb_Executable_add_exception_objects,kdefilepicker,\
 $(eval $(call gb_Executable_add_generated_cxxobjects,kdefilepicker,\
 	CustomTarget/fpicker/source/unx/kde/kdefilepicker.moc \
 ))
-
-$(WORKDIR)/CustomTarget/fpicker/source/unx/kde/kdefilepicker.moc.cxx : $(SRCDIR)/fpicker/source/unx/kde/kdefilepicker.hxx
-	mkdir -p $(dir $@)
-	$(MOC) $< -o $@
 
 # vim: set noet sw=4 ts=4:
