@@ -29,16 +29,9 @@
 #include <sal/config.h>
 #include <test/bootstrapfixture.hxx>
 #include <unotest/macros_test.hxx>
+#include <com/sun/star/lang/XComponent.hpp>
 #include <rtl/ustrbuf.hxx>
 #include <osl/file.hxx>
-
-#define ODS_FORMAT_TYPE 50331943
-#define XLS_FORMAT_TYPE 318767171
-#define XLSX_FORMAT_TYPE 268959811
-
-#define ODS     0
-#define XLS     1
-#define XLSX    2
 
 using namespace ::com::sun::star;
 using namespace ::com::sun::star::uno;
@@ -54,6 +47,9 @@ public:
 
     virtual void setUp();
     virtual void tearDown();
+
+protected:
+    void closeDocument( uno::Reference< lang::XComponent > xDocument );
 
 
 private:

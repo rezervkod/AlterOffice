@@ -31,8 +31,7 @@
 $(eval $(call gb_CppunitTest_CppunitTest,sc_datapilotfieldobj))
 
 $(eval $(call gb_CppunitTest_add_exception_objects,sc_datapilotfieldobj, \
-    sc/qa/extras/datapilotfieldobj \
-    sc/qa/extras/xdatapilotfieldgrouping \
+    sc/qa/extras/scdatapilotfieldobj \
 ))
 
 $(eval $(call gb_CppunitTest_add_linked_libs,sc_datapilotfieldobj, \
