@@ -29,7 +29,7 @@ $(eval $(call gb_Module_Module,clucene))
 
 $(eval $(call gb_Module_add_targets,clucene,\
     Library_clucene \
-    Package_inc \
+    Package_source \
 ))
 
 # vim: set noet sw=4 ts=4:
