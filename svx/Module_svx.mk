@@ -38,6 +38,8 @@ $(eval $(call gb_Module_add_targets,svx,\
     AllLangResTarget_textconversiondlgs \
     Package_inc \
     Package_sdi \
+    Package_gengal \
+    Executable_gengal.bin \
 ))
 
 $(eval $(call gb_Module_add_subsequentcheck_targets,svx,\
