@@ -30,6 +30,7 @@ $(eval $(call gb_Module_Module,smoketest))
 ifeq ($(CROSS_COMPILING),)
 
 $(eval $(call gb_Module_add_targets,smoketest,\
+	Library_smoketest \
 	Package_losmoketest \
 	Zip_smoketestdoc \
 ))
