@@ -44,7 +44,8 @@ public:
     static rtl::OUString createDuplicateDimensionName(const rtl::OUString& rOriginal, size_t nDupCount);
 
     static rtl::OUString getDateGroupName(
-        sal_Int32 nDatePart, sal_Int32 nValue, SvNumberFormatter* pFormatter);
+        sal_Int32 nDatePart, sal_Int32 nValue, SvNumberFormatter* pFormatter,
+        double fStart, double fEnd);
 };
 
 #endif
