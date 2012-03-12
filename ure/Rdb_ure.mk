@@ -28,10 +28,10 @@
 $(eval $(call gb_Rdb_Rdb,ure/services))
 
 $(eval $(call gb_Rdb_add_components,ure/services,\
-    acceptor \
+    io/source/acceptor/acceptor \
     binaryurp/source/binaryurp \
     stoc/util/bootstrap \
-    connector \
+    io/source/connector/connector \
     stoc/source/inspect/introspection \
     stoc/source/invocation_adapterfactory/invocadapt \
     stoc/source/invocation/invocation \
@@ -39,9 +39,9 @@ $(eval $(call gb_Rdb_add_components,ure/services,\
     stoc/source/proxy_factory/proxyfac \
     stoc/source/corereflection/reflection \
     stoc/util/stocservices \
-    streams \
-    textinstream \
-    textoutstream \
+    io/source/stm/streams \
+    io/source/TextInputStream/textinstream \
+    io/source/TextOutputStream/textoutstream \
     uuresolver \
 ))
 
