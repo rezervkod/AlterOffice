@@ -29,10 +29,6 @@ $(eval $(call gb_Executable_Executable,scalc))
 
 $(eval $(call gb_Executable_set_targettype_gui,scalc,YES))
 
-$(eval $(call gb_Executable_set_include,scalc,\
-    $$(INCLUDE) \
-))
-
 $(eval $(call gb_Executable_add_defs,scalc,\
     -DUNICODE \
 ))
@@ -41,8 +37,11 @@ $(eval $(call gb_Executable_add_linked_libs,scalc,\
     $(gb_STDLIBS) \
 ))
 
+$(eval $(call gb_Executable_add_linked_static_libs,scalc,\
+    winlauncher \
+))
+
 $(eval $(call gb_Executable_add_noexception_objects,scalc,\
-    desktop/win32/source/applauncher/launcher \
     desktop/win32/source/applauncher/scalc \
 ))
 
