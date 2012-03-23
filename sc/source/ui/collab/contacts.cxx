@@ -38,21 +38,19 @@
 
 #ifdef CONTACTS_DLG
 namespace {
-class TubeContacts : SfxModelessDialog
+class TubeContacts : ModelessDialog
 {
+    FixedLine               maLabel;
     SvxSimpleTableContainer maListContainer;
     SvxSimpleTable          maList;
 
 public:
     TubeContacts() :
-        SystemWindow( WINDOW_FLOATINGWINDOW,  ),
-        maListContainer( this, CUI_RES( LB_JAVA ) ),
+        ModelessDialog( NULL, RID_SCDLG_CONTACTS ),
+        maLabel( this, ScResId( FL_LABEL ) ),
+        maListContainer( this, ScResId( CTL_LIST ) ),
         maList( maListContainer ),
     {
-ScResId( FL_PRINTAREA ) ),
-
-        ResId aResId;
-        mpListContainer = new SvxSimpleTableContainer( this, aResId );
         SetMinOutputSizePixel( Size( 640, 480 ) );
         Show();
     }
