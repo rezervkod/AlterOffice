@@ -45,8 +45,10 @@ $(eval $(call gb_Module_add_targets,connectivity,\
 
 ifneq ($(SOLAR_JAVA),)
 $(eval $(call gb_Module_add_targets,connectivity,\
+	AllLangResTarget_hsqldb \
 	Jar_ConnectivityTools \
 	Jar_sdbc_hsqldb \
+	Library_hsqldb \
 	Library_jdbc \
 ))
 endif
