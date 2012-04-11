@@ -40,6 +40,12 @@ $(eval $(call gb_Module_add_targets,cpputools,\
     Executable_regsingleton \
     Executable_uno \
 ))
+
+ifneq ($(OS),WNT)
+$(eval $(call gb_Module_add_targets,cpputools,\
+    Package_bin \
+))
+endif
 endif
 
 # vim:set shiftwidth=4 softtabstop=4 expandtab:
