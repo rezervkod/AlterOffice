@@ -37,6 +37,7 @@ $(eval $(call gb_CppunitTest_use_libraries,i18npool_test_breakiterator,\
 	cppu \
 	cppuhelper \
 	sal \
+	unotest \
     $(gb_STDLIBS) \
 ))
 
