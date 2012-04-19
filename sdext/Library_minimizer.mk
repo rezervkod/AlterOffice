@@ -27,6 +27,8 @@
 
 $(eval $(call gb_Library_Library,SunPresentationMinimizer))
 
+$(eval $(call gb_Library_set_componentfile,SunPresentationMinimizer,sdext/source/minimizer/minimizer))
+
 $(eval $(call gb_Library_use_api,SunPresentationMinimizer,\
     offapi \
     udkapi \
