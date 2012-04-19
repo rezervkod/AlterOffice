@@ -60,6 +60,7 @@ $(eval $(call gb_Module_add_targets,sdext,\
     CustomTarget_presenter \
     Extension_presenter \
     Library_presenter \
+    Rdb_presenter \
     Zip_presenter \
 ))
 endif
