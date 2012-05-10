@@ -26,16 +26,16 @@
 
 $(eval $(call gb_Module_Module,testtools))
 
-#$(eval $(call gb_Module_add_targets,testtools,\
-#    Jar_testComponent \
-#))
-
-ifneq ($(SOLAR_JAVA),)
 $(eval $(call gb_Module_add_targets,testtools,\
 	InternalUnoApi_bridgetest \
+    CustomTarget_bridgetest_javamaker \
 ))
-endif
 
+#ifneq ($(SOLAR_JAVA),)
+#$(eval $(call gb_Module_add_targets,testtools,\
 #   Jar_testComponent \
+#))
+#endif
+
 
 # vim:set shiftwidth=4 softtabstop=4 expandtab:
