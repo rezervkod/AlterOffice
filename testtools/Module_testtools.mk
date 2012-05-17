@@ -28,13 +28,13 @@ $(eval $(call gb_Module_Module,testtools))
 
 $(eval $(call gb_Module_add_targets,testtools,\
 	InternalUnoApi_bridgetest \
+	StaticLibrary_bridgetest \
 	Library_cppobj \
 	Library_bridgetest \
 	Library_constructors \
-	StaticLibrary_bridgetest \
 	Rdb_uno_services \
+	CustomTarget_uno_test \
 ))
-
 
 ifneq ($(SOLAR_JAVA),)
 $(eval $(call gb_Module_add_targets,testtools,\
