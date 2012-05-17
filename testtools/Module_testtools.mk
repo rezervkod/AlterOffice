@@ -32,13 +32,15 @@ $(eval $(call gb_Module_add_targets,testtools,\
 	Library_bridgetest \
 	Library_constructors \
 	StaticLibrary_bridgetest \
+	Rdb_uno_services \
 ))
 
 
 ifneq ($(SOLAR_JAVA),)
 $(eval $(call gb_Module_add_targets,testtools,\
-	CustomTarget_bridgetest_javamaker \
 	Jar_testComponent \
+	CustomTarget_bridgetest_javamaker \
+	CustomTarget_bridgetest_testComponent \
 ))
 endif
 
