@@ -43,7 +43,7 @@ $(eval $(call gb_Rdb_add_components,ure/services,\
     io/source/stm/streams \
     io/source/TextInputStream/textinstream \
     io/source/TextOutputStream/textoutstream \
-    uuresolver \
+    remotebridges/source/unourl_resolver/uuresolver \
 ))
 
 ifneq ($(SOLAR_JAVA),)
