@@ -3,7 +3,7 @@
 
     <item android:drawable="@drawable/actionbar_toggle"/>
     <item><bitmap
-        android:src="@drawable/icon_thumbs"
+        android:src="@drawable/actionbar_icon_thumbs"
         android:gravity="center"  /></item>
 
 </layer-list>
