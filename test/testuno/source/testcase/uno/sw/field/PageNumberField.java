@@ -26,7 +26,6 @@ import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.openoffice.test.common.Testspace;
 import org.openoffice.test.uno.UnoApp;
@@ -86,7 +85,7 @@ public class PageNumberField {
      * @throws Throwable
      */
     @Test
-    @Ignore
+
     public void testPageNumberFieldODT() throws Throwable {
         odtDocument = SWUtil.openDocument(Testspace.prepareData(odtSample), app);
         createPageNumberFiled(odtDocument);
