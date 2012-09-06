@@ -13,12 +13,14 @@ ifeq ($(SYSTEM_BOOST),NO)
 
 $(eval $(call gb_Module_add_targets,boost,\
 	StaticLibrary_boostdatetime \
+	StaticLibrary_boostthread \
 	UnpackedTarball_boost \
 ))
 
 ifeq ($(OS),WNT)
 $(eval $(call gb_Module_add_targets,boost,\
 	Package_boostdatetime \
+	Package_boostthread \
 ))
 endif
 
