@@ -16,11 +16,22 @@
    version="1.1"
    inkscape:version="0.48.3.1 r9886"
    sodipodi:docname="lc_fillshadow.svg"
-   inkscape:export-filename="/home/alexander/libo/icon-themes/tango_testing/cmd/lc_stylenewbyexample.png"
+   inkscape:export-filename="/home/alexander/libo/icon-themes/tango_testing/cmd/lc_fillshadow.png"
    inkscape:export-xdpi="90"
    inkscape:export-ydpi="90">
   <defs
      id="defs4">
+    <linearGradient
+       id="linearGradient4784">
+      <stop
+         style="stop-color:#fffc8a;stop-opacity:1;"
+         offset="0"
+         id="stop4786" />
+      <stop
+         style="stop-color:#fab800;stop-opacity:1;"
+         offset="1"
+         id="stop4788" />
+    </linearGradient>
     <linearGradient
        id="linearGradient7648">
       <stop
@@ -7367,6 +7378,28 @@
          stdDeviation="0.875"
          id="feGaussianBlur5149" />
     </filter>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4784"
+       id="radialGradient4790"
+       cx="16.17956"
+       cy="15.81527"
+       fx="16.17956"
+       fy="15.81527"
+       r="10"
+       gradientTransform="matrix(1.6364916,-8.0626814e-8,8.1373925e-8,1.6516558,-10.298155,-7.9727773)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4784"
+       id="radialGradient4797"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.6364916,-8.0626814e-8,8.1373925e-8,1.6516558,-10.298155,-7.9727773)"
+       cx="16.17956"
+       cy="15.81527"
+       fx="16.17956"
+       fy="15.81527"
+       r="10" />
   </defs>
   <sodipodi:namedview
      id="base"
@@ -7376,10 +7409,10 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="1"
-     inkscape:cx="4.7483254"
-     inkscape:cy="9.259955"
+     inkscape:cx="18.882839"
+     inkscape:cy="11.876991"
      inkscape:document-units="px"
-     inkscape:current-layer="g22"
+     inkscape:current-layer="g4792"
      showgrid="false"
      inkscape:snap-global="true"
      showborder="true"
@@ -7530,26 +7563,30 @@
              width="20"
              id="rect5105"
              style="opacity:0.6;fill:#000000;fill-opacity:1;stroke:none;filter:url(#filter5147)"
-             transform="matrix(1.05,0,0,1.0666666,-1.4089773,-2.3099054)" />
-          <rect
-             style="fill:#6bbbef;fill-opacity:1;stroke:none"
-             id="rect5103"
-             width="20"
-             height="15"
-             x="6.1795592"
-             y="17.648603" />
-          <path
-             style="fill:#000000;fill-opacity:1;stroke:none;opacity:0.4"
-             d="M 1 3 L 1 18 L 21 18 L 21 3 L 1 3 z M 2 4 L 20 4 L 20 17 L 2 17 L 2 4 z "
-             transform="translate(5.179559,14.648604)"
-             id="rect5151" />
-          <path
-             id="path5156"
-             transform="translate(5.179559,14.648604)"
-             d="M 2,4 2,17 20,17 20,4 z M 3,5 19,5 19,16 3,16 z"
-             style="opacity:0.40000000000000002;fill:#ffffff;fill-opacity:1;stroke:none"
-             inkscape:connector-curvature="0"
-             sodipodi:nodetypes="cccccccccc" />
+             transform="matrix(1.1,0,0,1.0666666,-2.8179558,-2.3099045)" />
+          <g
+             id="g4792">
+            <rect
+               y="17.648603"
+               x="6.1795592"
+               height="15"
+               width="20"
+               id="rect5103"
+               style="fill:url(#radialGradient4797);fill-opacity:1;stroke:none" />
+            <path
+               id="rect5151"
+               transform="translate(5.179559,14.648604)"
+               d="M 1,3 1,18 21,18 21,3 1,3 z M 2,4 20,4 20,17 2,17 2,4 z"
+               style="opacity:0.40000000000000002;fill:#782800;fill-opacity:1;stroke:none"
+               inkscape:connector-curvature="0" />
+            <path
+               sodipodi:nodetypes="cccccccccc"
+               inkscape:connector-curvature="0"
+               style="opacity:0.4;fill:#ffffff;fill-opacity:1;stroke:none"
+               d="M 2,4 2,17 20,17 20,4 z M 3,5 19,5 19,16 3,16 z"
+               transform="translate(5.179559,14.648604)"
+               id="path5156" />
+          </g>
         </g>
       </g>
     </g>
