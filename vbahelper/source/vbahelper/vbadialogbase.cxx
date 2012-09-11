@@ -22,7 +22,7 @@
 using namespace ::ooo::vba;
 using namespace ::com::sun::star;
 
-sal_Bool SAL_CALL VbaDialogBase::Show() throw ( uno::RuntimeException )
+void SAL_CALL VbaDialogBase::Show() throw ( uno::RuntimeException )
 {
     OUString aURL;
     if ( m_xModel.is() )
@@ -35,8 +35,6 @@ sal_Bool SAL_CALL VbaDialogBase::Show() throw ( uno::RuntimeException )
 
         uno::Sequence< beans::PropertyValue > dispatchProps(0);
         dispatchRequests( m_xModel, aURL, dispatchProps );
-
     }
-    return sal_True;
 }
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
