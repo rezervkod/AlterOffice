@@ -219,100 +219,100 @@
       <DaysOfWeek>
         <Day>
           <DayID>sun</DayID>
-          <DefaultAbbrvName>AS7</DefaultAbbrvName>
-          <DefaultFullName>Ansala-Ntsaɔ̃</DefaultFullName>
+          <DefaultAbbrvName>Us7</DefaultAbbrvName>
+          <DefaultFullName>Usala 7</DefaultFullName>
         </Day>
         <Day>
           <DayID>mon</DayID>
-          <DefaultAbbrvName>US1</DefaultAbbrvName>
-          <DefaultFullName>Usala-Umwɔ̃</DefaultFullName>
+          <DefaultAbbrvName>Us1</DefaultAbbrvName>
+          <DefaultFullName>Usala 1</DefaultFullName>
         </Day>
         <Day>
           <DayID>tue</DayID>
-          <DefaultAbbrvName>AS2</DefaultAbbrvName>
-          <DefaultFullName>Ansala-Mwɔɔlɛ</DefaultFullName>
+          <DefaultAbbrvName>Us2</DefaultAbbrvName>
+          <DefaultFullName>Usala 2</DefaultFullName>
         </Day>
         <Day>
           <DayID>wed</DayID>
-          <DefaultAbbrvName>AS3</DefaultAbbrvName>
-          <DefaultFullName>Ansala-Antyeri</DefaultFullName>
+          <DefaultAbbrvName>Us3</DefaultAbbrvName>
+          <DefaultFullName>Usala 3</DefaultFullName>
         </Day>
         <Day>
           <DayID>thu</DayID>
-          <DefaultAbbrvName>AS4</DefaultAbbrvName>
-          <DefaultFullName>Ansala-Ana</DefaultFullName>
+          <DefaultAbbrvName>Us4</DefaultAbbrvName>
+          <DefaultFullName>Usala 4</DefaultFullName>
         </Day>
         <Day>
           <DayID>fri</DayID>
-          <DefaultAbbrvName>AS5</DefaultAbbrvName>
-          <DefaultFullName>Ansala-Ataani</DefaultFullName>
+          <DefaultAbbrvName>Us5</DefaultAbbrvName>
+          <DefaultFullName>Usala 5</DefaultFullName>
         </Day>
         <Day>
           <DayID>sat</DayID>
-          <DefaultAbbrvName>AS6</DefaultAbbrvName>
-          <DefaultFullName>Ansala-Ashooni</DefaultFullName>
+          <DefaultAbbrvName>Us6</DefaultAbbrvName>
+          <DefaultFullName>Usala 6</DefaultFullName>
         </Day>
       </DaysOfWeek>
       <MonthsOfYear>
         <Month>
           <MonthID>jan</MonthID>
           <DefaultAbbrvName>Nts01</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Nstɔ̃</DefaultFullName>
+          <DefaultFullName>Ntswii 01̃</DefaultFullName>
         </Month>
         <Month>
           <MonthID>feb</MonthID>
           <DefaultAbbrvName>Nts02</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Bwɔɔlɛ</DefaultFullName>
+          <DefaultFullName>Ntswii 02</DefaultFullName>
         </Month>
         <Month>
           <MonthID>mar</MonthID>
           <DefaultAbbrvName>Nts03</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Atyeri</DefaultFullName>
+          <DefaultFullName>Ntswii 03</DefaultFullName>
         </Month>
         <Month>
           <MonthID>apr</MonthID>
           <DefaultAbbrvName>Nts04</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Na</DefaultFullName>
+          <DefaultFullName>Ntswii 04</DefaultFullName>
         </Month>
         <Month>
           <MonthID>may</MonthID>
           <DefaultAbbrvName>Nts05</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Taani</DefaultFullName>
+          <DefaultFullName>Ntswii 05</DefaultFullName>
         </Month>
         <Month>
           <MonthID>jun</MonthID>
           <DefaultAbbrvName>Nts06</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Ashooni</DefaultFullName>
+          <DefaultFullName>Ntswii 06</DefaultFullName>
         </Month>
         <Month>
           <MonthID>jul</MonthID>
           <DefaultAbbrvName>Nts07</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Ntsaɔ̃</DefaultFullName>
+          <DefaultFullName>Ntswii 07</DefaultFullName>
         </Month>
         <Month>
           <MonthID>aug</MonthID>
           <DefaultAbbrvName>Nts08</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Mpuɔ̃</DefaultFullName>
+          <DefaultFullName>Ntswii 08</DefaultFullName>
         </Month>
         <Month>
           <MonthID>sep</MonthID>
           <DefaultAbbrvName>Nts09</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Wa</DefaultFullName>
+          <DefaultFullName>Ntswii 09</DefaultFullName>
         </Month>
         <Month>
           <MonthID>oct</MonthID>
           <DefaultAbbrvName>Nts10</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Kũ</DefaultFullName>
+          <DefaultFullName>Ntswii 10</DefaultFullName>
         </Month>
         <Month>
           <MonthID>nov</MonthID>
           <DefaultAbbrvName>Nts11</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Kũ ya Umwɔ̃</DefaultFullName>
+          <DefaultFullName>Ntswii 11</DefaultFullName>
         </Month>
         <Month>
           <MonthID>dec</MonthID>
           <DefaultAbbrvName>Nts12</DefaultAbbrvName>
-          <DefaultFullName>Ntswii wa Kũ ya Bwɔɔlɛ</DefaultFullName>
+          <DefaultFullName>Ntswii 12</DefaultFullName>
         </Month>
       </MonthsOfYear>
       <Eras>
