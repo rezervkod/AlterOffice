@@ -21,7 +21,7 @@
 
  module com {  module sun {  module star {  module sdbc {
 
- published interface XDriverManager;
+ published interface XConnectionPool;
 
 
 /** is the basic service for pooling SDBC connections.
@@ -38,7 +38,7 @@
     @see com::sun::star::sdbc::XDriver
     @see com::sun::star::sdbc::XConnection
  */
-published service ConnectionPool: XDriverManager;
+published service ConnectionPool: XConnectionPool;
 
 
 }; }; }; };
