@@ -19,49 +19,39 @@
  *
  *************************************************************/
 
-
-
-#ifndef __com_sun_star_system_SimpleMailClientFlags_idl__
-#define __com_sun_star_system_SimpleMailClientFlags_idl__
-
+#ifndef __com_sun_star_system_MailClientFlags_idl__
+#define __com_sun_star_system_MailClientFlags_idl__
 
 module com { module sun { module star { module system {
 
-//=============================================================================
-/** These constants are used to specify how the SimpleMailClient Service
-    should behave.
+/**  These constants are used to specify how the <type>XMailClient</type>
+     should behave.
  */
-
-published constants SimpleMailClientFlags
+constants MailClientFlags
 {
-    //---------------------------------------------------------------------
     /** Uses the default settings when sending a mail, e.g.
         launches the current configured system mail client.
     */
-    const long DEFAULTS             = 0;
+    const long DEFAULTS = 0;
 
-    //---------------------------------------------------------------------
-    /** Does not show the current configured system mail client, but sends
+    /** Does not show the current configured system mail client GUI, but sends
         the mail without any further user interaction.
-        If this flag is specified, a recipient address must have been
-        specified for the given <type>XSimpleMailMessage</type>
+        <p>If this flag is specified, a recipient address must have been
+        specified for the given <type>XMailMessage</type>
         object given to the method
-        <member scope="com::sun::star::system">XSimpleMailClient::sendSimpleMailMessage()</member>.
-     */
-    const long NO_USER_INTERFACE    = 1;
+        <member scope="com::sun::star::system">XMailClient::sendMailMessage()</member>.</p>
+    */
+    const long NO_USER_INTERFACE = 1;
 
-    //---------------------------------------------------------------------
     /** No logon dialog should be displayed to prompt the user for logon
         information if necessary.
-        When this flag is specified and the user needs to logon in order
-        to send a simple mail message via the method
-        <member scope="com::sun::star::system">XSimpleMailClient::sendSimpleMailMessage()</member>,
-        an Exception will be thrown.
+        <p>When this flag is specified and the user needs to logon in order
+        to send a mail message via the method
+        <member scope="com::sun::star::system">XMailClient::sendMailMessage()</member>,
+        an <type scope="com::sun::star::uno">Exception</type> will be thrown.</p>
     */
-    const long NO_LOGON_DIALOG      = 2;
+    const long NO_LOGON_DIALOG = 2;
 };
-
-//=============================================================================
 
 }; }; }; };
 

@@ -1,4 +1,5 @@
-/**************************************************************
+<?xml version="1.0" encoding="UTF-8"?>
+<!--***********************************************************
  *
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
@@ -17,26 +18,11 @@
  * specific language governing permissions and limitations
  * under the License.
  *
- *************************************************************/
+ ***********************************************************-->
 
-
-
-#ifndef __com_sun_star_system_XSimpleMailMessage2_idl__
-#define __com_sun_star_system_XSimpleMailMessage2_idl__
-
-#include <com/sun/star/system/XSimpleMailMessage.idl>
-
-module com { module sun { module star { module system {
-
-/** This interface extends <type>XSimpleMailMessage</type>.
-
-    @since Apache OpenOffice 3.5
-*/
-interface XSimpleMailMessage2: XSimpleMailMessage
-{
-    [attribute] string Body;
-};
-
-}; }; }; };
-
-#endif
+<component loader="com.sun.star.loader.SharedLibrary"
+    xmlns="http://openoffice.org/2010/uno-components">
+  <implementation name="com.sun.star.comp.system.win.SystemMailProvider">
+    <service name="com.sun.star.system.SystemMailProvider"/>
+  </implementation>
+</component>

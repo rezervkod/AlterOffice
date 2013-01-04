@@ -19,18 +19,20 @@
  *
  *************************************************************/
 
-
-
 // MARKER(update_precomp.py): autogen include statement, do not remove
 #include "precompiled_shell.hxx"
+
+#include "sysmailclient.hxx"
+#include "sysmailmsg.hxx"
+
+#include <com/sun/star/system/MailClientFlags.hpp>
+#include <com/sun/star/system/XMailMessage.hpp>
+
 #include <osl/diagnose.h>
 #include <osl/process.h>
 #include <rtl/bootstrap.hxx>
-#include "smplmailclient.hxx"
-#include "smplmailmsg.hxx"
-#include <com/sun/star/system/SimpleMailClientFlags.hpp>
-#include <com/sun/star/system/XSimpleMailMessage2.hpp>
 #include <osl/file.hxx>
+#include <rtl/ustrbuf.hxx>
 
 #define WIN32_LEAN_AND_MEAN
 #if defined _MSC_VER
@@ -52,31 +54,78 @@ using css::uno::RuntimeException;
 using css::uno::Sequence;
 using css::lang::IllegalArgumentException;
 
-using css::system::XSimpleMailClient;
-using css::system::XSimpleMailMessage;
-using css::system::XSimpleMailMessage2;
-using css::system::SimpleMailClientFlags::NO_USER_INTERFACE;
-using css::system::SimpleMailClientFlags::NO_LOGON_DIALOG;
+using css::system::XMailClient;
+using css::system::XMailMessage;
+using css::system::XMailMessage;
+using css::system::MailClientFlags::NO_USER_INTERFACE;
+using css::system::MailClientFlags::NO_LOGON_DIALOG;
 
-typedef std::vector<rtl::OUString> StringList_t;
-typedef StringList_t::const_iterator StringListIterator_t;
+using rtl::OUString;
+using rtl::OUStringBuffer;
 
-const rtl::OUString TO = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--to"));
-const rtl::OUString CC = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--cc"));
-const rtl::OUString BCC = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--bcc"));
-const rtl::OUString FROM = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--from"));
-const rtl::OUString SUBJECT = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--subject"));
-const rtl::OUString BODY = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--body"));
-const rtl::OUString ATTACH = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--attach"));
-const rtl::OUString FLAG_MAPI_DIALOG = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--mapi-dialog"));
-const rtl::OUString FLAG_MAPI_LOGON_UI = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--mapi-logon-ui"));
-
+namespace shell
+{
 namespace /* private */
 {
+    typedef std::vector<rtl::OUString> StringList_t;
+    typedef StringList_t::const_iterator StringListIterator_t;
+
+    const rtl::OUString TO = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--to"));
+    const rtl::OUString CC = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--cc"));
+    const rtl::OUString BCC = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--bcc"));
+    const rtl::OUString FROM = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--from"));
+    const rtl::OUString SUBJECT = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--subject"));
+    const rtl::OUString BODY = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--body"));
+    const rtl::OUString ATTACH = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--attach"));
+    const rtl::OUString FLAG_MAPI_DIALOG = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--mapi-dialog"));
+    const rtl::OUString FLAG_MAPI_LOGON_UI = rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("--mapi-logon-ui"));
+
+    static OUString quoteString( const OUString& rStr )
+    {
+        rtl::OUStringBuffer quoted;
+        quoted.append(sal_Unicode('"'));
+        quoted.append(rStr);
+        quoted.append(sal_Unicode('"'));
+
+        return quoted.makeStringAndClear();
+    }
+
+    static OUString quoteAndEscape( const OUString &rStr )
+    {
+        OUStringBuffer aBuffer;
+        aBuffer.append(sal_Unicode('"'));
+
+        sal_Int32 nIndex = rStr.indexOf(sal_Unicode('"'));
+        if ( nIndex == -1 )
+            aBuffer.append( rStr );
+        else
+        {
+            const sal_Unicode *pStart = rStr.getStr();
+            const sal_Unicode *pFrom = pStart;
+            const sal_Int32 nLen = rStr.getLength();
+            sal_Int32 nPrev = 0;;
+            do
+            {
+                aBuffer.append( pFrom, nIndex - nPrev );
+                aBuffer.appendAscii( RTL_CONSTASCII_STRINGPARAM( "\\\"" ) );
+                nIndex++;
+                pFrom = pStart + nIndex;
+                nPrev = nIndex;
+            }
+            while ( ( nIndex = rStr.indexOf( '"' , nIndex ) ) != -1  );
+
+            aBuffer.append( pFrom, nLen - nPrev );
+        }
+
+        aBuffer.append(sal_Unicode('"'));
+
+        return aBuffer.makeStringAndClear();
+    }
+
     /** @internal
         look if an alternative program is configured
         which should be used as senddoc executable */
-    rtl::OUString getAlternativeSenddocUrl()
+    static rtl::OUString getAlternativeSenddocUrl()
     {
         rtl::OUString altSenddocUrl;
         HKEY hkey;
@@ -102,7 +151,7 @@ namespace /* private */
         the absolute file Url of the senddoc executable. In case
         of an error an empty string will be returned.
     */
-    rtl::OUString getSenddocUrl()
+    static rtl::OUString getSenddocUrl()
     {
         rtl::OUString senddocUrl = getAlternativeSenddocUrl();
 
@@ -118,14 +167,12 @@ namespace /* private */
 
     /**
         Execute Senddoc.exe which a MAPI wrapper.
-
         @param rCommandArgs
-        [in] the arguments to be passed to Senddoc.exe
-
+                [in] the arguments to be passed to Senddoc.exe
         @returns
-        <TRUE/> on success.
+                <TRUE/> on success.
     */
-    bool executeSenddoc(const StringList_t& rCommandArgs)
+    static bool executeSenddoc(const StringList_t& rCommandArgs)
     {
         rtl::OUString senddocUrl = getSenddocUrl();
         if (senddocUrl.getLength() == 0)
@@ -159,21 +206,22 @@ namespace /* private */
     }
 } // namespace private
 
-Reference<XSimpleMailMessage> SAL_CALL CSmplMailClient::createSimpleMailMessage()
+
+Reference<XMailMessage> SAL_CALL WinSysMailClient::createMailMessage()
     throw (RuntimeException)
 {
-    return Reference<XSimpleMailMessage>(new CSmplMailMsg());
+    return Reference<XMailMessage>( new WinSysMailMsg() );
 }
 
 /**
     Assemble a command line for SendDoc.exe out of the members
-    of the supplied SimpleMailMessage.
+    of the supplied XMailMessage.
 
-    @param xSimpleMailMessage
+    @param xMailMessage
     [in] the mail message.
 
     @param aFlags
-    [in] different flags to be used with the simple mail service.
+    [in] different flags to be used with the system mail service.
 
     @param rCommandArgs
     [in|out] a buffer for the command line arguments. The buffer
@@ -182,59 +230,42 @@ Reference<XSimpleMailMessage> SAL_CALL CSmplMailClient::createSimpleMailMessage(
     @throws com::sun::star::lang::IllegalArgumentException
     if an invalid file URL has been detected in the attachment list.
 */
-void CSmplMailClient::assembleCommandLine(
-    const Reference<XSimpleMailMessage>& xSimpleMailMessage,
-    sal_Int32 aFlag, StringList_t& rCommandArgs)
+void WinSysMailClient::assembleCommandLine(
+    const Reference<XMailMessage>& xMailMessage,
+    sal_Int32 aFlag,
+    StringList_t& rCommandArgs)
 {
     OSL_ENSURE(rCommandArgs.size() == 0, "Provided command argument buffer not empty");
 
-    Reference<XSimpleMailMessage2> xMessage( xSimpleMailMessage, UNO_QUERY );
-    if (xMessage.is())
-    {
-        rtl::OUString body = xMessage->getBody();
-        if (body.getLength()>0)
-        {
-            rCommandArgs.push_back(BODY);
-            rCommandArgs.push_back(body);
-        }
-    }
-
-    rtl::OUString to = xSimpleMailMessage->getRecipient();
+    rtl::OUString to = xMailMessage->getRecipient();
     if (to.getLength() > 0)
     {
         rCommandArgs.push_back(TO);
         rCommandArgs.push_back(to);
     }
 
-    Sequence<rtl::OUString> ccRecipients = xSimpleMailMessage->getCcRecipient();
+    Sequence<rtl::OUString> ccRecipients = xMailMessage->getCcRecipient();
     for (int i = 0; i < ccRecipients.getLength(); i++)
     {
         rCommandArgs.push_back(CC);
         rCommandArgs.push_back(ccRecipients[i]);
     }
 
-    Sequence<rtl::OUString> bccRecipients = xSimpleMailMessage->getBccRecipient();
+    Sequence<rtl::OUString> bccRecipients = xMailMessage->getBccRecipient();
     for (int i = 0; i < bccRecipients.getLength(); i++)
     {
         rCommandArgs.push_back(BCC);
         rCommandArgs.push_back(bccRecipients[i]);
     }
 
-    rtl::OUString from = xSimpleMailMessage->getOriginator();
+    rtl::OUString from = xMailMessage->getOriginator();
     if (from.getLength() > 0)
     {
         rCommandArgs.push_back(FROM);
         rCommandArgs.push_back(from);
     }
 
-    rtl::OUString subject = xSimpleMailMessage->getSubject();
-    if (subject.getLength() > 0)
-    {
-        rCommandArgs.push_back(SUBJECT);
-        rCommandArgs.push_back(subject);
-    }
-
-    Sequence<rtl::OUString> attachments = xSimpleMailMessage->getAttachement();
+    Sequence<rtl::OUString> attachments = xMailMessage->getAttachement();
     for (int i = 0; i < attachments.getLength(); i++)
     {
         rtl::OUString sysPath;
@@ -242,11 +273,25 @@ void CSmplMailClient::assembleCommandLine(
         if (err != osl::FileBase::E_None)
             throw IllegalArgumentException(
                 rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("Invalid attachment file URL")),
-                static_cast<XSimpleMailClient*>(this),
+                static_cast<XMailClient*>(this),
                 1);
 
         rCommandArgs.push_back(ATTACH);
-        rCommandArgs.push_back(sysPath);
+        rCommandArgs.push_back( quoteString( sysPath ) );
+    }
+
+    rtl::OUString body = xMailMessage->getBody();
+    if (body.getLength()>0)
+    {
+        rCommandArgs.push_back(BODY);
+        rCommandArgs.push_back( quoteAndEscape( body ) );
+    }
+
+    rtl::OUString subject = xMailMessage->getSubject();
+    if (subject.getLength() > 0)
+    {
+        rCommandArgs.push_back(SUBJECT);
+        rCommandArgs.push_back( quoteAndEscape( subject ) );
     }
 
     if (!(aFlag & NO_USER_INTERFACE))
@@ -256,28 +301,30 @@ void CSmplMailClient::assembleCommandLine(
         rCommandArgs.push_back(FLAG_MAPI_LOGON_UI);
 }
 
-void SAL_CALL CSmplMailClient::sendSimpleMailMessage(
-    const Reference<XSimpleMailMessage>& xSimpleMailMessage, sal_Int32 aFlag)
+void SAL_CALL WinSysMailClient::sendMailMessage(
+    const Reference<XMailMessage>& xMailMessage,
+    sal_Int32 aFlag)
     throw (IllegalArgumentException, Exception, RuntimeException)
 {
-    validateParameter(xSimpleMailMessage, aFlag);
+    validateParameter(xMailMessage, aFlag);
 
     StringList_t senddocParams;
-    assembleCommandLine(xSimpleMailMessage, aFlag, senddocParams);
+    assembleCommandLine(xMailMessage, aFlag, senddocParams);
 
     if (!executeSenddoc(senddocParams))
         throw Exception(
             rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("Send email failed")),
-            static_cast<XSimpleMailClient*>(this));
+            static_cast<XMailClient*>(this));
 }
 
-void CSmplMailClient::validateParameter(
-    const Reference<XSimpleMailMessage>& xSimpleMailMessage, sal_Int32 aFlag )
+void WinSysMailClient::validateParameter(
+    const Reference<XMailMessage>& xMailMessage,
+    sal_Int32 aFlag )
 {
-    if (!xSimpleMailMessage.is())
+    if (!xMailMessage.is())
         throw IllegalArgumentException(
             rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("Empty mail message reference")),
-            static_cast<XSimpleMailClient*>(this),
+            static_cast<XMailClient*>(this),
             1);
 
     // #93077#
@@ -287,13 +334,15 @@ void CSmplMailClient::validateParameter(
     if (aFlag < 0 || aFlag > 3)
         throw IllegalArgumentException(
             rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("Invalid flag value")),
-            static_cast<XSimpleMailClient*>(this),
+            static_cast<XMailClient*>(this),
             2);
 
     // check if a recipient is specified of the flags NO_USER_INTERFACE is specified
-    if ((aFlag & NO_USER_INTERFACE) && !xSimpleMailMessage->getRecipient().getLength())
+    if ((aFlag & NO_USER_INTERFACE) && !xMailMessage->getRecipient().getLength())
         throw IllegalArgumentException(
             rtl::OUString(RTL_CONSTASCII_USTRINGPARAM("No recipient specified")),
-            static_cast<XSimpleMailClient*>(this),
+            static_cast<XMailClient*>(this),
             1);
+}
+
 }

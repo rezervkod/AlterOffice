@@ -19,16 +19,17 @@
  *
  *************************************************************/
 
-
-
 // MARKER(update_precomp.py): autogen include statement, do not remove
 #include "precompiled_shell.hxx"
-#include "simplemapi.hxx"
+#include "sysmapi.hxx"
 
 #include <string>
 #include <stdexcept>
 
-CSimpleMapi::CSimpleMapi() :
+namespace shell
+{
+
+WinSysMapi::WinSysMapi() :
     m_lpfnMapiLogon(NULL),
     m_lpfnMapiLogoff(NULL),
     m_lpfnMapiSendMail(NULL)
@@ -50,12 +51,12 @@ CSimpleMapi::CSimpleMapi() :
         throw std::runtime_error("Couldn't find method MAPISendMail");
 }
 
-CSimpleMapi::~CSimpleMapi()
+WinSysMapi::~WinSysMapi()
 {
     FreeLibrary(m_hMapiDll);
 }
 
-ULONG CSimpleMapi::MAPILogon(
+ULONG WinSysMapi::MAPILogon(
     ULONG ulUIParam,
     LPTSTR lpszProfileName,
     LPTSTR lpszPassword,
@@ -72,7 +73,7 @@ ULONG CSimpleMapi::MAPILogon(
         lplhSession );
 }
 
-ULONG CSimpleMapi::MAPILogoff(
+ULONG WinSysMapi::MAPILogoff(
     LHANDLE lhSession,
     ULONG ulUIParam,
     FLAGS flFlags,
@@ -81,7 +82,7 @@ ULONG CSimpleMapi::MAPILogoff(
     return m_lpfnMapiLogoff(lhSession, ulUIParam, flFlags, ulReserved);
 }
 
-ULONG CSimpleMapi::MAPISendMail(
+ULONG WinSysMapi::MAPISendMail(
     LHANDLE lhSession,
     ULONG ulUIParam,
     lpMapiMessage lpMessage,
@@ -89,5 +90,7 @@ ULONG CSimpleMapi::MAPISendMail(
     ULONG ulReserved )
 {
     return m_lpfnMapiSendMail(lhSession, ulUIParam, lpMessage, flFlags, ulReserved);
+}
+
 }
 

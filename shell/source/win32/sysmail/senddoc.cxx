@@ -19,8 +19,6 @@
  *
  *************************************************************/
 
-
-
 // MARKER(update_precomp.py): autogen include statement, do not remove
 #include "precompiled_shell.hxx"
 #include <osl/diagnose.h>
@@ -28,7 +26,7 @@
 #ifndef _RTL_STRING_HXX_
 //#include <rtl/string.hxx>
 #endif
-#include "simplemapi.hxx"
+#include "sysmapi.hxx"
 
 #define WIN32_LEAN_AND_MEAN
 #if defined _MSC_VER
@@ -46,7 +44,7 @@
 #include <stdexcept>
 
 #if OSL_DEBUG_LEVEL > 2
-    void dumpParameter();
+void dumpParameter();
 #endif
 
 typedef std::vector<std::string> StringList_t;
@@ -168,7 +166,7 @@ void initMapiMessage(
     pMapiMessage->lpOriginator = aMapiOriginator;
     pMapiMessage->lpRecips = aMapiRecipientList.size() ? &aMapiRecipientList[0] : 0;
     pMapiMessage->nRecipCount = aMapiRecipientList.size();
-    pMapiMessage->lpFiles = &aMapiAttachmentList[0];
+    pMapiMessage->lpFiles = aMapiAttachmentList.size() ? &aMapiAttachmentList[0] : 0;
     pMapiMessage->nFileCount = aMapiAttachmentList.size();
 }
 
@@ -259,7 +257,7 @@ int main(int argc, char* argv[])
 
     try
     {
-        CSimpleMapi mapi;
+        shell::WinSysMapi mapi;
 
         // #93007# we have to set the flag MAPI_NEW_SESSION,
         // because in the case Outlook xxx (not Outlook Express!)
@@ -288,10 +286,10 @@ int main(int argc, char* argv[])
         }
     }
     catch (const std::runtime_error&
-    #if OSL_DEBUG_LEVEL > 0
-    ex
-    #endif
-    )
+#if OSL_DEBUG_LEVEL > 0
+                ex
+#endif
+              )
     {
         OSL_ENSURE(false, ex.what());
     }
@@ -299,45 +297,45 @@ int main(int argc, char* argv[])
 }
 
 #if OSL_DEBUG_LEVEL > 2
-    void dumpParameter()
-    {
-        std::ostringstream oss;
+void dumpParameter()
+{
+    std::ostringstream oss;
 
-        if (gFrom.length() > 0)
-            oss << "--from" << " " << gFrom << std::endl;
+    if (gFrom.length() > 0)
+        oss << "--from" << " " << gFrom << std::endl;
 
-        if (gSubject.length() > 0)
-            oss << "--subject" << " " << gSubject << std::endl;
+    if (gSubject.length() > 0)
+        oss << "--subject" << " " << gSubject << std::endl;
 
-        if (gBody.length() > 0)
-            oss << "--body" << " " << gBody << std::endl;
+    if (gBody.length() > 0)
+        oss << "--body" << " " << gBody << std::endl;
 
-        StringListIterator_t iter = gTo.begin();
-        StringListIterator_t iter_end = gTo.end();
-        for (/**/;iter != iter_end; ++iter)
-            oss << "--to" << " " << *iter << std::endl;
+    StringListIterator_t iter = gTo.begin();
+    StringListIterator_t iter_end = gTo.end();
+    for (/**/; iter != iter_end; ++iter)
+        oss << "--to" << " " << *iter << std::endl;
 
-        iter = gCc.begin();
-        iter_end = gCc.end();
-        for (/**/;iter != iter_end; ++iter)
-            oss << "--cc" << " " << *iter << std::endl;
+    iter = gCc.begin();
+    iter_end = gCc.end();
+    for (/**/; iter != iter_end; ++iter)
+        oss << "--cc" << " " << *iter << std::endl;
 
-        iter = gBcc.begin();
-        iter_end = gBcc.end();
-        for (/**/;iter != iter_end; ++iter)
-            oss << "--bcc" << " " << *iter << std::endl;
+    iter = gBcc.begin();
+    iter_end = gBcc.end();
+    for (/**/; iter != iter_end; ++iter)
+        oss << "--bcc" << " " << *iter << std::endl;
 
-        iter = gAttachments.begin();
-        iter_end = gAttachments.end();
-        for (/**/;iter != iter_end; ++iter)
-            oss << "--attach" << " " << *iter << std::endl;
+    iter = gAttachments.begin();
+    iter_end = gAttachments.end();
+    for (/**/; iter != iter_end; ++iter)
+        oss << "--attach" << " " << *iter << std::endl;
 
-        if (gMapiFlags & MAPI_DIALOG)
-            oss << "--mapi-dialog" << std::endl;
+    if (gMapiFlags & MAPI_DIALOG)
+        oss << "--mapi-dialog" << std::endl;
 
-        if (gMapiFlags & MAPI_LOGON_UI)
-            oss << "--mapi-logon-ui" << std::endl;
+    if (gMapiFlags & MAPI_LOGON_UI)
+        oss << "--mapi-logon-ui" << std::endl;
 
-        MessageBox(NULL, oss.str().c_str(), "Arguments", MB_OK | MB_ICONINFORMATION);
-    }
+    MessageBox(NULL, oss.str().c_str(), "Arguments", MB_OK | MB_ICONINFORMATION);
+}
 #endif

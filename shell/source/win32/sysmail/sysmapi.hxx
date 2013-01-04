@@ -19,8 +19,6 @@
  *
  *************************************************************/
 
-
-
 #ifndef INCLUDED_SIMPLEMAPI_HXX
 #define INCLUDED_SIMPLEMAPI_HXX
 
@@ -37,44 +35,46 @@
 #pragma warning(pop)
 #endif
 
-class CSimpleMapi
+namespace shell
 {
-public:
-    /**
-        @throws std::runtime_error
-        if either the mapi32.dll could not be loaded at all
-        or necessary function exports are missing
-    */
-    CSimpleMapi(); // throws std::runtime_error;
+    class WinSysMapi
+    {
+    public:
+        /**
+            @throws std::runtime_error
+            if either the mapi32.dll could not be loaded at all
+            or necessary function exports are missing
+        */
+        WinSysMapi(); // throws std::runtime_error;
 
-    ~CSimpleMapi();
+        ~WinSysMapi();
 
-    ULONG MAPILogon(
-        ULONG ulUIParam,
-        LPTSTR lpszProfileName,
-        LPTSTR lpszPassword,
-        FLAGS flFlags,
-        ULONG ulReserved,
-        LPLHANDLE lplhSession );
+        ULONG MAPILogon(
+            ULONG ulUIParam,
+            LPTSTR lpszProfileName,
+            LPTSTR lpszPassword,
+            FLAGS flFlags,
+            ULONG ulReserved,
+            LPLHANDLE lplhSession );
 
-    ULONG MAPILogoff(
-        LHANDLE lhSession,
-        ULONG ulUIParam,
-        FLAGS flFlags,
-        ULONG ulReserved );
+        ULONG MAPILogoff(
+            LHANDLE lhSession,
+            ULONG ulUIParam,
+            FLAGS flFlags,
+            ULONG ulReserved );
 
-    ULONG MAPISendMail(
-        LHANDLE lhSession,
-        ULONG ulUIParam,
-        lpMapiMessage lpMessage,
-        FLAGS flFlags,
-        ULONG ulReserved );
+        ULONG MAPISendMail(
+            LHANDLE lhSession,
+            ULONG ulUIParam,
+            lpMapiMessage lpMessage,
+            FLAGS flFlags,
+            ULONG ulReserved );
 
-private:
-    HMODULE         m_hMapiDll;
-    LPMAPILOGON     m_lpfnMapiLogon;
-    LPMAPILOGOFF    m_lpfnMapiLogoff;
-    LPMAPISENDMAIL  m_lpfnMapiSendMail;
-};
-
+    private:
+        HMODULE         m_hMapiDll;
+        LPMAPILOGON     m_lpfnMapiLogon;
+        LPMAPILOGOFF    m_lpfnMapiLogoff;
+        LPMAPISENDMAIL  m_lpfnMapiSendMail;
+    };
+}
 #endif
