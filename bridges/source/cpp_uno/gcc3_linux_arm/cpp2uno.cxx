@@ -123,7 +123,7 @@ namespace
 #ifndef __ARM_PCS_VFP
                     case typelib_TypeClass_DOUBLE:
 #endif
-            if ((pCppStack - pTopStack) % 8) pCppStack+=sizeof(sal_Int32); //align to 8
+                        if ((pCppStack - pTopStack) % 8) pCppStack+=sizeof(sal_Int32); //align to 8
                         break;
                     default:
                         break;
