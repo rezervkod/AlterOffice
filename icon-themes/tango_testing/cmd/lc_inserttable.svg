@@ -109,6 +109,26 @@
        id="radialGradient18829"
        xlink:href="#linearGradient3787-2-5-7-3-9-8-4"
        inkscape:collect="always" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient9599"
+       id="linearGradient3041"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(0,-0.13358262)"
+       x1="13"
+       y1="1028.2954"
+       x2="13"
+       y2="1033.2954" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient9599"
+       id="linearGradient3045"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(0,-0.13358262)"
+       x1="13"
+       y1="1028.2954"
+       x2="13"
+       y2="1033.2954" />
   </defs>
   <sodipodi:namedview
      id="base"
@@ -118,18 +138,18 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="1"
-     inkscape:cx="26.637511"
-     inkscape:cy="7.6501054"
+     inkscape:cx="13.128102"
+     inkscape:cy="16.11342"
      inkscape:document-units="px"
-     inkscape:current-layer="g5229"
+     inkscape:current-layer="g8684"
      showgrid="false"
      inkscape:snap-global="true"
-     inkscape:window-width="1301"
-     inkscape:window-height="744"
-     inkscape:window-x="65"
+     inkscape:window-width="1366"
+     inkscape:window-height="724"
+     inkscape:window-x="0"
      inkscape:window-y="24"
      inkscape:window-maximized="1"
-     showborder="true"
+     showborder="false"
      inkscape:showpageshadow="true"
      borderlayer="false"
      fit-margin-top="0"
@@ -219,16 +239,16 @@
                      x="-3.5527137e-15"
                      y="1028.1619" />
                   <rect
-                     y="1033.2286"
+                     y="1029.2286"
                      x="7"
-                     height="11.000038"
+                     height="15.000038"
                      width="1"
                      id="rect5235"
                      style="opacity:0.4;fill:#000000;fill-opacity:1;stroke:none" />
                   <rect
-                     y="1033.2286"
+                     y="1029.2286"
                      x="16"
-                     height="11"
+                     height="15.00016"
                      width="1"
                      id="rect5237"
                      style="opacity:0.4;fill:#000000;fill-opacity:1;stroke:none" />
@@ -320,7 +340,7 @@
                      sodipodi:nodetypes="cccccccccc"
                      inkscape:connector-curvature="0"
                      id="path5259-0-7-8-3"
-                     d="m 1,1029.2286 0,3 22,0 0,-3 z m 1,1 20,0 0,1 -20,0 z"
+                     d="m 1,1029.2286 0,3 6,0 0,-3 z m 1,1 4,0 0,1 -4,0 z"
                      style="font-size:13.20734406px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;opacity:0.4;fill:url(#linearGradient9636);fill-opacity:1;stroke:none;font-family:Open Sans;-inkscape-font-specification:Open Sans" />
                   <g
                      transform="translate(29.495424,-3.409821)"
@@ -332,6 +352,18 @@
                      id="path5233"
                      d="m 1,1028.1618 c -0.554,0 -1,0.446 -1,1 l 0,15.0668 c 0,0.554 0.446,1 1,1 l 22,0 c 0.554,0 1,-0.446 1,-1 l 0,-15 c 0,-0.554 -0.446,-1.0668 -1,-1.0668 z m 0,1.0668 22,0 0,15 -22,0 z"
                      style="opacity:0.4;fill:#000000;fill-opacity:1;stroke:none" />
+                  <path
+                     style="font-size:13.20734406px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;opacity:0.4;fill:url(#linearGradient3041);fill-opacity:1;stroke:none;font-family:Open Sans;-inkscape-font-specification:Open Sans"
+                     d="m 8,1029.2286 0,3 8,0 0,-3 z m 1,1 6,0 0,1 -6,0 z"
+                     id="path3039"
+                     inkscape:connector-curvature="0"
+                     sodipodi:nodetypes="cccccccccc" />
+                  <path
+                     style="font-size:13.20734406px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;opacity:0.4;fill:url(#linearGradient3045);fill-opacity:1;stroke:none;font-family:Open Sans;-inkscape-font-specification:Open Sans"
+                     d="m 17,1029.2286 0,3 6,0 0,-3 z m 1,1 4,0 0,1 -4,0 z"
+                     id="path3043"
+                     inkscape:connector-curvature="0"
+                     sodipodi:nodetypes="cccccccccc" />
                 </g>
               </g>
             </g>
