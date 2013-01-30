@@ -35,10 +35,6 @@ namespace com { namespace sun { namespace star {
 namespace xforms
 {
 
-/** instantiate a UNO service using the process global service factory */
-com::sun::star::uno::Reference<com::sun::star::uno::XInterface>
-    createInstance( const rtl::OUString& sServiceName );
-
 /** copy the properties from one PropertySet into the next */
 void copy( const com::sun::star::uno::Reference<com::sun::star::beans::XPropertySet>& , com::sun::star::uno::Reference<com::sun::star::beans::XPropertySet>& );
 
