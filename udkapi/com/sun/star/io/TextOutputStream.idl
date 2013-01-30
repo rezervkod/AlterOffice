@@ -19,9 +19,7 @@
 #ifndef __com_sun_star_io_TextOutputStream_idl__
 #define __com_sun_star_io_TextOutputStream_idl__
 
-#include <com/sun/star/io/XTextOutputStream.idl>
-
-#include <com/sun/star/io/XActiveDataSource.idl>
+#include <com/sun/star/io/XTextOutputStream2.idl>
 
 
 
@@ -35,15 +33,7 @@ module com {  module sun {  module star {  module io {
     <p>For details about the text functionality see
     <type scope="com::sun::star::io">XTextOutputStream</type>.
  */
-published service TextOutputStream
-{
-    /// Interface to write text data
-    interface com::sun::star::io::XTextOutputStream;
-
-    /// Interface to specify the used <type scope="com::sun::star::io">XOutputStream</type>
-    interface com::sun::star::io::XActiveDataSource;
-
-};
+published service TextOutputStream : XTextOutputStream2;
 
 
 }; }; }; };
