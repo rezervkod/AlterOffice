@@ -19,8 +19,7 @@
 #ifndef __com_sun_star_document_XMLOasisBasicImporter_idl__
 #define __com_sun_star_document_XMLOasisBasicImporter_idl__
 
-#include <com/sun/star/document/XImporter.idl>
-#include <com/sun/star/xml/sax/XDocumentHandler.idl>
+#include <com/sun/star/document/XXMLOasisBasicImporter.idl>
 
 
 
@@ -37,19 +36,7 @@ module com { module sun { module star { module document {
 
     @since OOo 2.0
  */
-published service XMLOasisBasicImporter
-{
-
-    /** sets the target document for this filter.
-     */
-    interface com::sun::star::document::XImporter;
-
-
-    /** receives notification of general document events.
-     */
-    interface com::sun::star::xml::sax::XDocumentHandler;
-
-};
+published service XMLOasisBasicImporter : XXMLOasisBasicImporter;
 
 
 }; }; }; };
