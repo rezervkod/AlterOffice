@@ -14,6 +14,7 @@ ifeq ($(ENABLE_MYSQLC),YES)
 $(eval $(call gb_Module_add_targets,mysqlc,\
 	Configuration_mysql \
 	Library_mysqlc \
+	Rdb_mysqlc \
 	Extension_mysql-connector-ooo \
 ))
 
