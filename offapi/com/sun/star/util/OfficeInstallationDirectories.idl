@@ -39,24 +39,10 @@ module com {  module sun {  module star {  module  util {
     installations.
 
     @since OOo 2.0
+    @deprecated rather use the singleton theOfficeInstallationDirectories
  */
-published service OfficeInstallationDirectories
-{
-  /** provides access to the current office installation directories (office
-      base installation and user data).
-    */
-  interface com::sun::star::util::XOfficeInstallationDirectories;
-};
-
-
-/** A singleton that provides access to the current office installation
-    directories.
-
-    @see OfficeInstallationDirectories
-*/
-published singleton theOfficeInstallationDirectories
-{
-    service com::sun::star::util::OfficeInstallationDirectories;
+published service OfficeInstallationDirectories {
+    interface XOfficeInstallationDirectories;
 };
 
 
