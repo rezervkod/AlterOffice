@@ -29,25 +29,10 @@ module com { module sun { module star { module script { module provider {
     This service is used to create MasterScriptProviders.
     Note: You shouldn't ever instantiate the MasterScriptProvider
     service directly, you should always use this service.
+
+    @deprecated rather use the singleton service theMasterScriptProviderFactory
 */
-service MasterScriptProviderFactory
-{
-    interface XScriptProviderFactory;
-};
-
-/**
-    The one and only MasterScriptProviderFactory
-
-    To get the singleton call getValueByName on the component context
-    <pre>
-    /singletons/com.sun.star.script.provider.theMasterScriptProviderFactory
-    </pre>
-
-*/
-singleton theMasterScriptProviderFactory
-{
-    service MasterScriptProviderFactory;
-};
+service MasterScriptProviderFactory : XScriptProviderFactory;
 
 }; }; }; }; };
 
