@@ -34,6 +34,10 @@ public:
     virtual rtl::Reference< MapCursor > createRootCursor() const;
 
     // throws FileFormatException:
+    virtual rtl::Reference< Entity > findEntity(rtl::OUString const & name)
+        const;
+
+    // throws FileFormatException:
     sal_uInt32 find(rtl::OUString const & name, bool * constant = 0) const;
 
     // throws FileFormatException:
