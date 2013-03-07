@@ -19,7 +19,7 @@
 
 <component loader="com.sun.star.loader.SharedLibrary" prefix="xsltdlg"
     xmlns="http://openoffice.org/2010/uno-components">
-  <implementation name="XMLFilterDialogComponent">
-    <service name="com.sun.star.comp.ui.XSLTFilterDialog"/>
+  <implementation name="com.sun.star.comp.ui.XSLTFilterDialog">
+    <service name="com.sun.star.ui.dialogs.XSLTFilterDialog"/>
   </implementation>
 </component>
