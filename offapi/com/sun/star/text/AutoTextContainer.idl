@@ -19,22 +19,15 @@
 #ifndef __com_sun_star_text_AutoTextContainer_idl__
 #define __com_sun_star_text_AutoTextContainer_idl__
 
-#include <com/sun/star/text/XAutoTextContainer.idl>
-#include <com/sun/star/container/XIndexAccess.idl>
+#include <com/sun/star/text/XAutoTextContainer2.idl>
 
 
+module com {  module sun {  module star {  module text {
 
- module com {  module sun {  module star {  module text {
 
 /** provides access to groups of text blocks.
  */
-published service AutoTextContainer
-{
-    interface com::sun::star::text::XAutoTextContainer;
-
-    [optional] interface com::sun::star::container::XIndexAccess;
-
-};
+published service AutoTextContainer : XAutoTextContainer2;
 
 
 }; }; }; };
