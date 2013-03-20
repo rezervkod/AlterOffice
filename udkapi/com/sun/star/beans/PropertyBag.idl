@@ -19,15 +19,11 @@
 #ifndef __com_sun_star_beans_PropertyBag_idl__
 #define __com_sun_star_beans_PropertyBag_idl__
 
-#include <com/sun/star/beans/XPropertySet.idl>
-
-#include <com/sun/star/beans/XPropertyContainer.idl>
-
-#include <com/sun/star/beans/XPropertyAccess.idl>
+#include <com/sun/star/beans/XPropertyBag.idl>
 
 
 
- module com {  module sun {  module star {  module beans {
+module com {  module sun {  module star {  module beans {
 
 
 /** Implementation of this service can keep any properties and is useful
@@ -37,14 +33,11 @@
     property sets, giving direct access to the properties.  In this case,
     use the methods like <member>XPropertySet::getPropertyValue</member>.
  */
-published service PropertyBag
+published service PropertyBag : XPropertyBag
 {
-    interface com::sun::star::beans::XPropertySet;
+    createDefault();
 
-    interface com::sun::star::beans::XPropertyContainer;
-
-    interface com::sun::star::beans::XPropertyAccess;
-
+    createWithTypes( [in] sequence<type> AllowedTypes, [in] boolean AllowEmptyPropertyName, [in] boolean AutomaticAddition );
 };
 
 
