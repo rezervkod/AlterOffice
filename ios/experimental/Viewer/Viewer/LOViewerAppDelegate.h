@@ -1,16 +1,23 @@
+// -*- Mode: ObjC; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
 //
-//  LOViewerAppDelegate.h
-//  Viewer
+// This file is part of the LibreOffice project.
 //
-//  Created by Tor Lillqvist on 2012-11-27.
-//  Copyright (c) 2012 Tor Lillqvist. All rights reserved.
-//
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 #import <UIKit/UIKit.h>
 
-@interface LOViewerAppDelegate : UIResponder <UIApplicationDelegate>
+#import "LOViewerWindow.h"
 
-@property (strong, nonatomic) UIWindow *window;
+@interface LOViewerAppDelegate : UIResponder <UIApplicationDelegate>
+{
+  int nbytes;
+  char *pixelBuffer;
+  CGImageRef image;
+}
+
+@property (strong, nonatomic) LOViewerWindow *window;
 
 - (void) threadMainMethod: (id) argument;
 
