@@ -31,3 +31,9 @@ class ListModel(object):
     @abstractmethod
     def elements(self):
         pass
+
+    def addListDataListener(self, listener):
+        pass
+
+    def removeListDataListener(self, listener):
+        pass
