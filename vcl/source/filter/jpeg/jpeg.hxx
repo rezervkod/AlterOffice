@@ -26,77 +26,9 @@
 #include <com/sun/star/beans/PropertyValue.hpp>
 #include <com/sun/star/task/XStatusIndicator.hpp>
 
-#ifdef _JPEGPRIVATE
+sal_Bool ImportJPEG( SvStream& rInputStream, Graphic& rGraphic, void* pCallerData, sal_Int32 nImportFlags );
 
-enum ReadState
-{
-    JPEGREAD_OK,
-    JPEGREAD_ERROR,
-    JPEGREAD_NEED_MORE
-};
-
-class JPEGReader : public GraphicReader
-{
-    SvStream&           rIStm;
-    Bitmap              aBmp;
-    Bitmap              aBmp1;
-    BitmapWriteAccess*  pAcc;
-    BitmapWriteAccess*  pAcc1;
-    void*               pBuffer;
-    long                nLastPos;
-    long                nFormerPos;
-    long                nLastLines;
-    sal_Bool            bSetLogSize;
-
-    Graphic             CreateIntermediateGraphic( const Bitmap& rBitmap, long nLines );
-    void                FillBitmap();
-
-public:
-
-    void*               CreateBitmap( void* JPEGCreateBitmapParam );
-
-public:
-                        JPEGReader( SvStream& rStm, void* pCallData, sal_Bool bSetLogSize );
-    virtual             ~JPEGReader();
-
-
-    ReadState           Read( Graphic& rGraphic );
-};
-
-class JPEGWriter
-{
-    SvStream&           rOStm;
-    Bitmap              aBmp;
-    BitmapReadAccess*   pAcc;
-    sal_uInt8*          pBuffer;
-    sal_Bool            bNative;
-
-    sal_Bool            bGreys;
-    sal_Int32           nQuality;
-    sal_Int32           aChromaSubsampling;
-
-    bool*               pExpWasGrey;
-
-    com::sun::star::uno::Reference< com::sun::star::task::XStatusIndicator > xStatusIndicator;
-
-public:
-
-    void*       GetScanline( long nY );
-
-                JPEGWriter( SvStream& rOStm,
-                            const ::com::sun::star::uno::Sequence< ::com::sun::star::beans::PropertyValue >* pFilterData,
-                            bool* pExportWasGrey = NULL );
-
-                ~JPEGWriter() {};
-
-    sal_Bool    Write( const Graphic& rGraphic );
-};
-
-#endif // _JPEGPRIVATE
-
-sal_Bool ImportJPEG( SvStream& rStream, Graphic& rGraphic, void* pCallerData, sal_Int32 nImportFlags );
-
-sal_Bool ExportJPEG(SvStream& rStream,
+sal_Bool ExportJPEG(SvStream& rOutputStream,
                     const Graphic& rGraphic,
                     const ::com::sun::star::uno::Sequence< ::com::sun::star::beans::PropertyValue >* pFilterData,
                     bool* pExportWasGrey = NULL);
