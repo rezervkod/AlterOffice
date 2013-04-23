@@ -34,21 +34,6 @@ service BrowseNodeFactory
     interface XBrowseNodeFactory;
 };
 
-/**
-    The one and only BrowseNodeFactory.
-
-    To get the singleton call getValueByName on the component context
-    <pre>
-    /singletons/com.sun.star.script.theBrowseNodeFactory
-    </pre>
-
-    @since OOo 2.0
-*/
-singleton theBrowseNodeFactory
-{
-    service BrowseNodeFactory;
-};
-
 }; }; }; }; };
 
 #endif
