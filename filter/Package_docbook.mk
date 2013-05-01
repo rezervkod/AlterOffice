@@ -18,8 +18,12 @@
 
 $(eval $(call gb_Package_Package,filter_docbook,$(SRCDIR)/filter/source/docbook))
 
-$(eval $(call gb_Package_add_file,filter_docbook,bin/DocBookTemplate.stw,DocBookTemplate.stw))
-$(eval $(call gb_Package_add_file,filter_docbook,bin/docbooktosoffheadings.xsl,docbooktosoffheadings.xsl))
-$(eval $(call gb_Package_add_file,filter_docbook,bin/sofftodocbookheadings.xsl,sofftodocbookheadings.xsl))
+$(eval $(call gb_Package_set_outdir,filter_docbook,$(INSTDIR)))
+
+$(eval $(call gb_Package_add_files,filter_docbook,share/xslt/docbook,\
+	DocBookTemplate.stw \
+	docbooktosoffheadings.xsl \
+	sofftodocbookheadings.xsl \
+))
 
 # vim: set noet sw=4 ts=4:
