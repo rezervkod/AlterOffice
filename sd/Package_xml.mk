@@ -9,8 +9,11 @@
 
 $(eval $(call gb_Package_Package,sd_xml,$(SRCDIR)/sd/xml))
 
-$(eval $(call gb_Package_add_file,sd_xml,xml/effects.xml,effects.xml))
-$(eval $(call gb_Package_add_file,sd_xml,xml/transitions-ogl.xml,transitions-ogl.xml))
-$(eval $(call gb_Package_add_file,sd_xml,xml/transitions.xml,transitions.xml))
+$(eval $(call gb_Package_set_outdir,sd_xml,$(INSTDIR)))
+
+$(eval $(call gb_Package_add_files,sd_xml,share/config/soffice.cfg/simpress,\
+	effects.xml \
+	transitions.xml \
+))
 
 # vim: set noet sw=4 ts=4:
