@@ -11,6 +11,7 @@ $(eval $(call gb_Module_Module,ure))
 
 $(eval $(call gb_Module_add_targets,ure,\
     Package_distribution \
+	$(if $(gb_RUNNABLE_INSTDIR),Package_install) \
     Rdb_ure \
 ))
 
