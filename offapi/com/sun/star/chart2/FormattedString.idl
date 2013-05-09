@@ -20,40 +20,13 @@
 #ifndef com_sun_star_chart2_FormattedString_idl
 #define com_sun_star_chart2_FormattedString_idl
 
-#include <com/sun/star/beans/PropertySet.idl>
-#include <com/sun/star/style/CharacterProperties.idl>
-#include <com/sun/star/style/CharacterPropertiesAsian.idl>
-#include <com/sun/star/style/CharacterPropertiesComplex.idl>
-#include <com/sun/star/chart2/XFormattedString.idl>
+#include <com/sun/star/chart2/XFormattedString2.idl>
 
-module com
-{
-module sun
-{
-module star
-{
-module chart2
-{
+module com { module sun { module star { module chart2 {
 
-service FormattedString
-{
-    /**
-     */
-    service com::sun::star::beans::PropertySet;
+service FormattedString : XFormattedString2;
 
-    service ::com::sun::star::style::CharacterProperties;
-    [optional] service ::com::sun::star::style::CharacterPropertiesAsian;
-    [optional] service ::com::sun::star::style::CharacterPropertiesComplex;
-
-    /**
-     */
-    interface ::com::sun::star::chart2::XFormattedString;
-};
-
-} ; // chart2
-} ; // com
-} ; // sun
-} ; // star
+}; }; }; };
 
 #endif
 
