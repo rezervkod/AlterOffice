@@ -20,7 +20,8 @@
 #ifndef _VCL_SOLARMUTEX_HXX_
 #define _VCL_SOLARMUTEX_HXX_
 
-#include <osl/mutex.hxx>
+#include <comphelper/solarmutex.hxx>
+#include <osl/mutex.h>
 #include <vcl/dllapi.h>
 
 namespace vcl
@@ -28,7 +29,7 @@ namespace vcl
 
 /** Implementation of the SolarMutex interface.
  */
-class VCL_DLLPUBLIC SolarMutexObject : public osl::SolarMutex
+class VCL_DLLPUBLIC SolarMutexObject : public comphelper::SolarMutex
 {
 public:
     //static SolarMutex& SAL_CALL getGlobalMutex();
@@ -41,18 +42,11 @@ public:
      */
     virtual ~SolarMutexObject();
 
-    /** Blocks if Mutex is already in use
-     */
-    virtual void SAL_CALL acquire();
+    virtual void acquire();
 
-    /** Tries to get the mutex without blocking.
-        @return True if mutex could be obtained, otherwise False
-     */
-    virtual sal_Bool SAL_CALL tryToAcquire();
+    virtual void release();
 
-    /** Releases the mutex.
-     */
-    virtual void SAL_CALL release();
+    virtual bool tryToAcquire();
 
 protected:
     oslMutex    m_solarMutex;
