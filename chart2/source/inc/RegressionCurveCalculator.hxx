@@ -51,7 +51,16 @@ protected:
 
     double m_fCorrelationCoeffitient;
 
+    sal_Int32       mDegree;
+    double          mIntercept;
+    sal_Int32       mPeriod;
+
     // ____ XRegressionCurveCalculator ____
+    virtual void SAL_CALL setRegressionProperties(
+        sal_Int32 aDegree,
+        double aIntercept,
+        sal_Int32 aPeriod);
+
     virtual void SAL_CALL recalculateRegression(
         const ::com::sun::star::uno::Sequence< double >& aXValues,
         const ::com::sun::star::uno::Sequence< double >& aYValues )
