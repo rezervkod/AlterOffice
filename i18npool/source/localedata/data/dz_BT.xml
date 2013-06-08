@@ -75,7 +75,8 @@
     </FormatElement>
     <FormatElement msgid="DateFormatskey8" default="true" type="medium" usage="DATE" formatindex="20">
       <FormatCode>[NatNum1]YY-MM-DD</FormatCode>
-      </FormatElement><FormatElement msgid="DateFormatskey9" default="true" type="long" usage="DATE" formatindex="19">
+    </FormatElement>
+    <FormatElement msgid="DateFormatskey9" default="true" type="long" usage="DATE" formatindex="19">
       <FormatCode>[NatNum1]"སྤྱི་ལོ" YYYY "ཟླ་" M "ཚེས་" DD</FormatCode>
     </FormatElement>
     <FormatElement msgid="DateFormatskey10" default="false" type="long" usage="DATE" formatindex="22">
@@ -255,7 +256,7 @@
       <DaysOfWeek>
         <Day>
           <DayID>sun</DayID>
-          <DefaultAbbrvName>ཟླ་   </DefaultAbbrvName>
+          <DefaultAbbrvName>ཟླ་</DefaultAbbrvName>
           <DefaultFullName>གཟའ་ཟླ་བ་</DefaultFullName>
         </Day>
         <Day>
