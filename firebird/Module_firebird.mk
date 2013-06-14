@@ -10,13 +10,11 @@
 $(eval $(call gb_Module_Module,firebird))
 
 ifeq ($(SYSTEM_FIREBIRD),NO)
-$(eval $(call gb_Module_add_targets,firebird,\
-	UnpackedTarball_firebird \
-))
 
 $(eval $(call gb_Module_add_targets,firebird,\
 	ExternalPackage_firebird \
 	ExternalProject_firebird \
+	UnpackedTarball_firebird \
 ))
 endif
 
