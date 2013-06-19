@@ -19,22 +19,21 @@
  *
  *************************************************************/
 
-
-
 #ifndef INCLUDED_DP_GUI_HANDLEVERSIONEXCEPTION_HXX
 #define INCLUDED_DP_GUI_HANDLEVERSIONEXCEPTION_HXX
 
-#include "sal/config.h"
-#include "sal/types.h"
+#include "dp_gui_api.hxx"
 #include "com/sun/star/deployment/VersionException.hpp"
 
-namespace dp_gui {
+namespace dp_gui{ class DialogHelper; }
 
-    class DialogHelper;
 
-    SAL_DLLPUBLIC_EXPORT bool handleVersionException(
-            com::sun::star::deployment::VersionException verExc,
-            DialogHelper* pDialogHelper = 0 );
+extern "C" {
+
+    DESKTOP_DEPLOYMENTGUI_DLLPUBLIC
+    bool handleVersionException(
+        com::sun::star::deployment::VersionException verExc,
+        dp_gui::DialogHelper* pDialogHelper = 0 );
 }
 
 #endif

@@ -27,12 +27,12 @@
 # some C++ functionality:
 .IF "$(OS)" == "WNT"
 .IF "$(COM)" == "GCC"
-DEPLOYMENTGUILIB = -ldeploymentgui$(DLLPOSTFIX)
+DEPLOYMENTGUILIB = -ldeploymentgui$(DLLPOSTFIX).uno
 .ELSE
-DEPLOYMENTGUILIB = ideploymentgui$(DLLPOSTFIX).lib
+DEPLOYMENTGUILIB = ideploymentgui$(DLLPOSTFIX).uno.lib
 .ENDIF
 .ELIF "$(OS)" == "OS2"
 DEPLOYMENTGUILIB = -ldeplgui
 .ELSE
-DEPLOYMENTGUILIB = -ldeploymentgui$(DLLPOSTFIX)
+DEPLOYMENTGUILIB = -ldeploymentgui$(DLLPOSTFIX).uno
 .ENDIF
