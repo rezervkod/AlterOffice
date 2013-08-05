@@ -32,7 +32,7 @@ namespace VLC
     class Media
     {
     public:
-        Media(const rtl::OUString& url, Instance& instance);
+        Media( const rtl::OUString& url, Instance& instance );
         virtual ~Media();
 
         inline operator libvlc_media_t*()
