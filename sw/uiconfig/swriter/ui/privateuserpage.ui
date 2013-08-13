@@ -21,8 +21,8 @@
             <property name="column_spacing">12</property>
             <child>
               <object class="GtkLabel" id="nameft">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">First/Last _name/Initials</property>
                 <property name="use_underline">True</property>
@@ -37,8 +37,8 @@
             </child>
             <child>
               <object class="GtkLabel" id="streetft">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">_Street</property>
                 <property name="use_underline">True</property>
@@ -53,8 +53,8 @@
             </child>
             <child>
               <object class="GtkLabel" id="countryft">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">Co_untry/State</property>
                 <property name="use_underline">True</property>
@@ -69,8 +69,8 @@
             </child>
             <child>
               <object class="GtkLabel" id="titleft">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">_Title/Profession</property>
                 <property name="use_underline">True</property>
@@ -85,8 +85,8 @@
             </child>
             <child>
               <object class="GtkLabel" id="phoneft">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">Fa_x</property>
                 <property name="use_underline">True</property>
@@ -106,8 +106,8 @@
             </child>
             <child>
               <object class="GtkLabel" id="faxft">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">Homepage / E-mail</property>
                 <property name="use_underline">True</property>
@@ -122,13 +122,13 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid2">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="column_spacing">12</property>
                 <child>
                   <object class="GtkEntry" id="firstname">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -147,8 +147,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="lastname">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -167,8 +167,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="shortname">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="invisible_char">•</property>
                     <property name="width_chars">7</property>
@@ -195,14 +195,14 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid5">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="hexpand">True</property>
                 <property name="column_spacing">12</property>
                 <child>
                   <object class="GtkEntry" id="title">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -221,8 +221,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="job">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -249,13 +249,13 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid6">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="column_spacing">12</property>
                 <child>
                   <object class="GtkEntry" id="fax">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -282,14 +282,14 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid7">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="hexpand">True</property>
                 <property name="column_spacing">12</property>
                 <child>
                   <object class="GtkEntry" id="url">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -308,8 +308,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="email">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -336,8 +336,8 @@
             </child>
             <child>
               <object class="GtkLabel" id="eastnameft">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">First/Last _name/Initials 2</property>
                 <property name="use_underline">True</property>
@@ -352,13 +352,13 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid9">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="column_spacing">12</property>
                 <child>
                   <object class="GtkEntry" id="firstname2">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -378,8 +378,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="lastname2">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -399,8 +399,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="shortname2">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="invisible_char">•</property>
                     <property name="width_chars">7</property>
@@ -428,8 +428,8 @@
             </child>
             <child>
               <object class="GtkLabel" id="icityft">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">_Zip/City</property>
                 <property name="use_underline">True</property>
@@ -444,13 +444,13 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid11">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="column_spacing">12</property>
                 <child>
                   <object class="GtkEntry" id="icity">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -470,8 +470,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="izip">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="invisible_char">•</property>
                     <property name="width_chars">15</property>
@@ -499,13 +499,13 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid4">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="hexpand">True</property>
                 <child>
                   <object class="GtkEntry" id="street">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -528,14 +528,14 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid12">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="hexpand">True</property>
                 <property name="column_spacing">12</property>
                 <child>
                   <object class="GtkEntry" id="country">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -550,8 +550,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="state">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -574,8 +574,8 @@
             </child>
             <child>
               <object class="GtkLabel" id="titleft1">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="xalign">0</property>
                 <property name="label" translatable="yes">Phone/Mobile</property>
                 <property name="use_underline">True</property>
@@ -590,14 +590,14 @@
             </child>
             <child>
               <object class="GtkGrid" id="grid3">
+                <property name="visible">True</property>
                 <property name="can_focus">False</property>
-                <property name="no_show_all">True</property>
                 <property name="hexpand">True</property>
                 <property name="column_spacing">12</property>
                 <child>
                   <object class="GtkEntry" id="phone">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
@@ -617,8 +617,8 @@
                 </child>
                 <child>
                   <object class="GtkEntry" id="mobile">
+                    <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="no_show_all">True</property>
                     <property name="valign">center</property>
                     <property name="hexpand">True</property>
                     <property name="invisible_char">•</property>
