@@ -10,9 +10,11 @@
 
 @interface server_list_vc : UITableViewController <UITableViewDelegate, UITableViewDataSource>
 
-- (void)disableSpinner;
-
 @property (strong, nonatomic) IBOutlet UITableView *serverTable;
+@property (weak, nonatomic) IBOutlet UIBarButtonItem *menuButton;
 
+- (void)disableSpinner;
+- (IBAction)onClickMenuButton:(id)sender;
 - (void) startSearching;
+
 @end
