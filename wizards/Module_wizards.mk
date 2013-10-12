@@ -25,6 +25,7 @@ $(eval $(call gb_Module_add_targets,wizards,\
 	AllLangResTarget_imp \
 	AllLangResTarget_tpl \
 	AllLangResTarget_wzi \
+	Package_access2base \
 	Package_depot \
 	Package_euro \
 	Package_form \
