@@ -45,6 +45,10 @@ endif
 endif
 endif
 
+$(eval $(call gb_Module_add_targets,writerperfect,\
+	Library_wpftimpress \
+))
+
 ifneq (,$(SYSTEM_WPD))
 ifneq (,$(SYSTEM_WPG))
 ifneq (,$(SYSTEM_ODFGEN))
