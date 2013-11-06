@@ -240752,7 +240752,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/win-iconv/win_iconv
 +
 +/* for WC_NO_BEST_FIT_CHARS */
 +#ifndef WINVER
-+# define WINVER 0x0500
++# define WINVER 0x0502
 +#endif
 +
 +#define STRICT
