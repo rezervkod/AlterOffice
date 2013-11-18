@@ -7,7 +7,7 @@
  *
 -->
 
-<node oor:name="Great Works" oor:op="replace">
+<node oor:name="Great_Works" oor:op="replace">
     <prop oor:name="Flags">
         <value>IMPORT ALIEN USESOPTIONS 3RDPARTYFILTER PREFERRED</value>
     </prop>
@@ -15,7 +15,7 @@
         <value>com.sun.star.comp.Writer.MWAWImportFilter</value>
     </prop>
     <prop oor:name="UIName">
-        <value xml:lang="x-default">Great Works Document</value>
+        <value xml:lang="x-default">GreatWorks Document</value>
     </prop>
     <prop oor:name="FileFormatVersion">
         <value>0</value>
