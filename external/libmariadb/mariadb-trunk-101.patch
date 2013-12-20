@@ -21601,7 +21601,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/libmariadb/my_auth.
 +  to send data to the server.
 +
 +  It transparently wraps the data into a change user or authentication
-+  handshake packet, if neccessary.
++  handshake packet, if necessary.
 +*/
 +
 +static int client_mpvio_write_packet(struct st_plugin_vio *mpv,
@@ -31835,7 +31835,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/libmariadb/strmake.
 +  return dst+length;
 +}
 +
-+#define strmake strmake_overlapp	/* Use orginal for overlapping str */
++#define strmake strmake_overlapp	/* Use original for overlapping str */
 +#endif
 +
 +char *strmake(register char *dst, register const char *src, size_t length)
@@ -36192,7 +36192,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/libmysql/dbug.c mar
 - *	Given name of a new file, opens the file
 - *	and sets the profiler output stream to the new file.
 - *
-- *	It is currently unclear whether the prefered behavior is
+- *	It is currently unclear whether the preferred behavior is
 - *	to truncate any existing file, or simply append to it.
 - *	The latter behavior would be desirable for collecting
 - *	accumulated runtime history over a number of separate
@@ -44246,7 +44246,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/libmysql/my_auth.c 
 -  to send data to the server.
 -
 -  It transparently wraps the data into a change user or authentication
--  handshake packet, if neccessary.
+-  handshake packet, if necessary.
 -*/
 -
 -static int client_mpvio_write_packet(struct st_plugin_vio *mpv,
@@ -55414,7 +55414,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/libmysql/strmake.c 
 -  return dst+length;
 -}
 -
--#define strmake strmake_overlapp	/* Use orginal for overlapping str */
+-#define strmake strmake_overlapp	/* Use original for overlapping str */
 -#endif
 -
 -char *strmake(register char *dst, register const char *src, size_t length)
@@ -93352,7 +93352,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/plugins/sqlite/sqli
 +** This file implements the default page cache implementation (the
 +** sqlite3_pcache interface). It also contains part of the implementation
 +** of the SQLITE_CONFIG_PAGECACHE and sqlite3_release_memory() features.
-+** If the default page cache implementation is overriden, then neither of
++** If the default page cache implementation is overridden, then neither of
 +** these two features are available.
 +*/
 +
@@ -171005,7 +171005,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/plugins/sqlite/sqli
 +/*
 +** Another built-in collating sequence: NOCASE. 
 +**
-+** This collating sequence is intended to be used for "case independant
++** This collating sequence is intended to be used for "case independent
 +** comparison". SQLite's knowledge of upper and lower case equivalents
 +** extends only to the 26 characters used in the English language.
 +**
