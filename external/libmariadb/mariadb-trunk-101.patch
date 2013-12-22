@@ -2795,7 +2795,7 @@ diff -x .bzr -u --recursive -N mariadb-native-client.release/include/mysql_com.h
  #define MYSQL_ERRMSG_SIZE	512
  #define NET_READ_TIMEOUT	30		/* Timeout on read */
 @@ -209,13 +221,22 @@
- #define MAX_CHAR_WIDTH		255	/* Max length for a CHAR colum */
+ #define MAX_CHAR_WIDTH		255	/* Max length for a CHAR column */
  #define MAX_BLOB_WIDTH		8192	/* Default width for blob */
  
 +/* the following defines were added for PHP's mysqli and pdo extensions: 
