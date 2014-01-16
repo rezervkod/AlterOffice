@@ -25,12 +25,11 @@
 module com {  module sun {  module star {  module frame {
 
 /**
-    This service offers the document event functionality that can be found at any
-    com::sun::star::document::OfficeDocument, but it does it for all existing documents.
-    So it is a single place where a listener can be registered for all events in all
-    documents.
- */
+   A legacy (single-instance) service-variant of theGlobalEventBroadcaster
+   singleton.
 
+   @deprecated Use theGlobalEventBroadcaster singleton instead.
+*/
 service GlobalEventBroadcaster : XGlobalEventBroadcaster;
 
 
