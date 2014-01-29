@@ -24,21 +24,13 @@
 
 module com { module sun { module star { module ui {
 
-/** specifies a central user interface configuration provider which gives
-    access to module based user interface configuration managers.
+/**
+    A legacy (single-instance) service-variant of
+    theModuleUIConfigurationManagerSupplier singleton.
+
+    @deprecated Use theModuleUIConfigurationManagerSupplier singleton instead.
 
     @since OOo 2.0
-
-    Controls module based user interface configuration managers.
-
-    <p>
-    There can only exists one user interface configuration manager for
-    a module. A user interface configuration manager supports to get and set
-    user interface configuration data for configurable user interface elements.
-
-    @see ConfigurableUIElement
-    @see XUIConfigurationManager
-    </p>
 */
 service ModuleUIConfigurationManagerSupplier : XModuleUIConfigurationManagerSupplier;
 
