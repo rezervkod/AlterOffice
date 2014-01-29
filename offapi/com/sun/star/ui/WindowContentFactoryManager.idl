@@ -26,9 +26,11 @@ module com {  module sun {  module star {  module ui {
 
 
 /**
-  This interface could be imcomplete since I derived it from it's sole place of use.
+   A legacy (single-instance) service-variant of theWindowContentFactoryManager singleton.
 
-  @since LibreOffice 4.1
+   @deprecated Use theWindowContentFactoryManager singleton instead.
+
+   @since LibreOffice 4.1
 */
 service WindowContentFactoryManager : com::sun::star::lang::XSingleComponentFactory;
 
