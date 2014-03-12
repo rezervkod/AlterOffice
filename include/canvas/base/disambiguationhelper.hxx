@@ -44,9 +44,7 @@ namespace canvas
      */
     template< class Base > class DisambiguationHelper : public Base
     {
-    public:
-        typedef Base BaseType;
-
+    protected:
         /** Construct DisambiguationHelper
 
             This method is the whole purpose of this template:
@@ -56,23 +54,24 @@ namespace canvas
             theirs).
          */
         DisambiguationHelper() :
-            BaseType( m_aMutex )
+            Base( m_aMutex )
         {
         }
-
-        virtual void SAL_CALL disposing()
-        { disposeThis(); }
-
-        virtual void SAL_CALL disposing( const ::com::sun::star::lang::EventObject& Source ) throw (::com::sun::star::uno::RuntimeException)
-        { disposeEventSource(Source); }
 
         virtual void disposeThis()
         {}
         virtual void disposeEventSource( const ::com::sun::star::lang::EventObject& ) throw (::com::sun::star::uno::RuntimeException)
         {}
 
-protected:
         mutable ::osl::Mutex m_aMutex;
+
+    private:
+        virtual void SAL_CALL disposing() SAL_OVERRIDE
+        { disposeThis(); }
+
+        virtual void SAL_CALL disposing( const ::com::sun::star::lang::EventObject& Source ) throw (::com::sun::star::uno::RuntimeException) SAL_OVERRIDE
+        { disposeEventSource(Source); }
+
     };
 }
 
