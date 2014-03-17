@@ -23,9 +23,7 @@
 
 // include files of own module
 #include <helper/wakeupthread.hxx>
-#include <threadhelp/readguard.hxx>
-#include <threadhelp/writeguard.hxx>
-
+#include <threadhelp/guard.hxx>
 
 namespace framework{
 
@@ -52,7 +50,7 @@ void SAL_CALL WakeUpThread::run()
         aSleeper.wait(&aTime);
 
         // SAFE ->
-        ReadGuard aReadLock(m_aLock);
+        Guard aReadLock(m_aLock);
         css::uno::Reference< css::util::XUpdatable > xListener(m_xListener.get(), css::uno::UNO_QUERY);
         aReadLock.unlock();
         // <- SAFE
