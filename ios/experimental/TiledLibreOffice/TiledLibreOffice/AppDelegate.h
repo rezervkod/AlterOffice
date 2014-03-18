@@ -12,7 +12,7 @@
 
 @property (strong, nonatomic) UIWindow *window;
 
-- (void)threadMainMethod: (id) argument;
+- (void)startDisplaying:(NSString*)documentPath;
 
 @end
 
