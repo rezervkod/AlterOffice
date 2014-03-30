@@ -7,29 +7,45 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+#include <glm/glm.hpp>
+
+#include <tools/color.hxx>
+#include <vcl/bitmapex.hxx>
+
 namespace chart {
 
-namespace 3d {
+namespace opengl3D {
 
-class Bar
+class Renderable3DObject
 {
+public:
+
+    virtual ~Renderable3DObject() {};
+
+    virtual void render() {}
+};
+
+class Bar : public Renderable3DObject
+{
+public:
+    Bar( const glm::mat4& rPosition );
 private:
     bool mbRoundedCorners;
     glm::mat4 maPos;
     Color maColor; // RGBA fill color
     sal_Int32 nUniqueId;
-}:
+};
 
-class Line
+class Line : public Renderable3DObject
 {
 private:
     glm::vec3 maPosBegin;
     glm::vec3 maPosEnd;
     Color maLineColor; // RGBA line color
     sal_Int32 nUniqueId;
-}:
+};
 
-class Text
+class Text : public Renderable3DObject
 {
 private:
     BitmapEx maText;
@@ -38,7 +54,7 @@ private:
     sal_Int32 nUniqueId;
 };
 
-class Rectangle
+class Rectangle : public Renderable3DObject
 {
 private:
     glm::vec3 maTopLeft;
