@@ -28,6 +28,9 @@
 
 #include "sbprop.hxx"
 
+// create object from user-type  (+StringID+StringID)
+SbxObject* createUserTypeImpl( const OUString& rClassName );
+
 #endif
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
