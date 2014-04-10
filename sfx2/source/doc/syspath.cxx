@@ -19,7 +19,9 @@
 
 #include "syspath.hxx"
 
+#if defined WNT
 extern "C" bool GetUserTemplateLocation(sal_Unicode*, int nSize);
+#endif
 
 bool SystemPath::GetUserTemplateLocation(sal_Unicode* pFolder, int nSize )
 {
