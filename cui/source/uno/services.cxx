@@ -22,13 +22,9 @@
 #include "cppuhelper/factory.hxx"
 #include <cppuhelper/implementationentry.hxx>
 
-using namespace com::sun::star;
+#include <colorpicker.hxx>
 
-namespace cui {
-extern OUString SAL_CALL ColorPicker_getImplementationName();
-extern uno::Reference< uno::XInterface > SAL_CALL ColorPicker_createInstance( uno::Reference< uno::XComponentContext > const & ) SAL_THROW( (uno::Exception) );
-extern uno::Sequence< OUString > SAL_CALL ColorPicker_getSupportedServiceNames() throw( uno::RuntimeException );
-}
+using namespace com::sun::star;
 
 namespace
 {
