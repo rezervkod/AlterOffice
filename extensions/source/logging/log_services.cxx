@@ -18,19 +18,10 @@
  */
 
 #include "log_module.hxx"
-
+#include "log_services.hxx"
 
 namespace logging
 {
-
-
-
-    extern void createRegistryInfo_LoggerPool();
-    extern void createRegistryInfo_FileHandler();
-    extern void createRegistryInfo_ConsoleHandler();
-    extern void createRegistryInfo_PlainTextFormatter();
-    extern void createRegistryInfo_CsvFormatter();
-
     static void initializeModule()
     {
         ::osl::MutexGuard aGuard( ::osl::Mutex::getGlobalMutex() );
