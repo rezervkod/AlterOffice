@@ -18,11 +18,10 @@
  */
 
 #include "dbmm_module.hxx"
+#include "macromigrationwizard.hxx"
 
 namespace dbmm
 {
-
-    extern void createRegistryInfo_MacroMigrationDialogService();
 
     static void initializeModule()
     {
