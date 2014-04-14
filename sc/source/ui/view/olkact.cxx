@@ -25,6 +25,7 @@
 #include "drawview.hxx"
 #include "drawpage.hxx"
 #include "drwlayer.hxx"
+#include "olkact.hxx"
 
 // STATIC DATA -----------------------------------------------------------
 
