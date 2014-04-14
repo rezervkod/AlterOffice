@@ -20,6 +20,11 @@
 #ifndef _XSECERROR_HXX_
 #define _XSECERROR_HXX_
 
+#include <sal/config.h>
+
+#include <certt.h>
+#include <nspr.h>
+
 const char *
 getCertError(PRErrorCode errNum);
 
