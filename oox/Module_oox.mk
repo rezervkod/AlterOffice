@@ -12,6 +12,7 @@ $(eval $(call gb_Module_Module,oox))
 $(eval $(call gb_Module_add_targets,oox,\
 	CustomTarget_generated \
     Library_oox \
+	Package_generated \
 ))
 
 # vim: set noet sw=4 ts=4:
