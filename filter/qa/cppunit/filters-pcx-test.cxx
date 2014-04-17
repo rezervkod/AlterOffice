@@ -27,12 +27,12 @@ using namespace ::com::sun::star;
 
 /* Implementation of Filters test */
 
-class RasFilterTest
+class PcxFilterTest
     : public test::FiltersTest
     , public test::BootstrapFixture
 {
 public:
-    RasFilterTest() : BootstrapFixture(true, false) {}
+    PcxFilterTest() : BootstrapFixture(true, false) {}
 
     virtual bool load(const OUString &,
         const OUString &rURL, const OUString &,
@@ -43,12 +43,12 @@ public:
      */
     void testCVEs();
 
-    CPPUNIT_TEST_SUITE(RasFilterTest);
+    CPPUNIT_TEST_SUITE(PcxFilterTest);
     CPPUNIT_TEST(testCVEs);
     CPPUNIT_TEST_SUITE_END();
 };
 
-bool RasFilterTest::load(const OUString &,
+bool PcxFilterTest::load(const OUString &,
     const OUString &rURL, const OUString &,
     unsigned int, unsigned int, unsigned int)
 {
@@ -57,14 +57,14 @@ bool RasFilterTest::load(const OUString &,
     return GraphicImport(aFileStream, aGraphic, NULL);
 }
 
-void RasFilterTest::testCVEs()
+void PcxFilterTest::testCVEs()
 {
     testDir(OUString(),
         getURLFromSrc("/filter/qa/cppunit/data/pcx/"),
         OUString());
 }
 
-CPPUNIT_TEST_SUITE_REGISTRATION(RasFilterTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(PcxFilterTest);
 
 CPPUNIT_PLUGIN_IMPLEMENT();
 
