@@ -49,12 +49,10 @@ public:
     virtual ::com::sun::star::uno::Sequence< OUString > SAL_CALL getSupportedServiceNames(  ) throw (::com::sun::star::uno::RuntimeException);
 
 private:
-
     ::com::sun::star::uno::Reference< ::com::sun::star::lang::XMultiServiceFactory >    mxMgr;
     OUString                                                                            maURL;
     QTMovie*                                                                            mpMovie;
     bool                                                                                mbInitialized;
-    long                                                                                mnVersion;
 };
 
 } // namespace quicktime
