@@ -20,6 +20,7 @@
 $(eval $(call gb_Module_Module,writerperfect))
 
 $(eval $(call gb_Module_add_targets,writerperfect,\
+	Library_wpftcalc \
 	Library_wpftdraw \
 	Library_wpftimpress \
 	Library_wpftwriter \
