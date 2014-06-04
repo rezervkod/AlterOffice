@@ -14,7 +14,7 @@
  also fixes all possible problems, so it's usually better to use it).
 */
 
-#include "sal/config.h"
+#include <sal/config.h>
 #include <algorithm>
 #include <cmath>
 #include <com/sun/star/beans/PropertyAttribute.hpp>
