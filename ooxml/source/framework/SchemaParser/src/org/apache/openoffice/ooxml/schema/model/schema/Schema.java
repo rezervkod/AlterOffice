@@ -28,28 +28,28 @@ import org.apache.openoffice.ooxml.schema.model.base.QualifiedName;
 import org.apache.openoffice.ooxml.schema.model.complex.ComplexType;
 import org.apache.openoffice.ooxml.schema.model.complex.Element;
 import org.apache.openoffice.ooxml.schema.model.complex.Group;
-import org.apache.openoffice.ooxml.schema.model.optimize.SchemaOptimizer;
-import org.apache.openoffice.ooxml.schema.model.simple.BuiltIn;
 import org.apache.openoffice.ooxml.schema.model.simple.SimpleType;
 
-/** Representation of a set of schema files (typically one master file and the included schema filed.)
+/** Front end of a shared SchemaBase object of a single master schema file (such
+ *  as wml.xsd).
+ *  Most important member is the TopLevelElements list of top level elements,
+ *  which are unique to each master schema.
  */
 public class Schema
 {
-    public Schema ()
+    public Schema (
+            final String sShortName,
+            final SchemaBase aBase)
     {
-        Namespaces = new NamespaceMap();
-        ComplexTypes = new TypeContainer<>();
-        SimpleTypes = new TypeContainer<>();
-        Groups = new TypeContainer<>();
-        AttributeGroups = new TypeContainer<>();
-        Attributes = new TypeContainer<>();
+        msShortName = sShortName;
         TopLevelElements = new TypeContainer<>();
 
-        // Initialize the list of simple types with all known built ins (
-        // these are implicitly defined).
-        for (final BuiltIn aType : BuiltIn.GetTypes())
-            SimpleTypes.Add(aType);
+        Namespaces = aBase.Namespaces;
+        ComplexTypes = aBase.ComplexTypes;
+        SimpleTypes = aBase.SimpleTypes;
+        Groups = aBase.Groups;
+        AttributeGroups = aBase.AttributeGroups;
+        Attributes = aBase.Attributes;
     }
 
 
@@ -74,23 +74,34 @@ public class Schema
 
 
 
-    /** Create a new schema object that contains only the used types, i.e.
-     *  types that are reachable via element transitions, starting with the
-     *  top level elements.
-     */
-    public Schema GetOptimizedSchema ()
+    public String GetShortName ()
     {
-        return new SchemaOptimizer(this).Run();
+        return msShortName;
     }
 
 
 
 
+    public Schema GetOptimizedSchema (final SchemaBase aSchemaBase)
+    {
+        final Schema aOptimizedSchema = new Schema(msShortName, aSchemaBase);
+        for (final Element aElement : TopLevelElements.GetUnsorted())
+        {
+            aOptimizedSchema.TopLevelElements.Add(aElement);
+        }
+
+        return aOptimizedSchema;
+    }
+
+
+
+
+    private final String msShortName;
+    public final TypeContainer<Element> TopLevelElements;
     public final NamespaceMap Namespaces;
     public final TypeContainer<ComplexType> ComplexTypes;
     public final TypeContainer<SimpleType> SimpleTypes;
     public final TypeContainer<Group> Groups;
     public final TypeContainer<AttributeGroup> AttributeGroups;
     public final TypeContainer<Attribute> Attributes;
-    public final TypeContainer<Element> TopLevelElements;
 }
