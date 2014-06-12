@@ -82,7 +82,7 @@ public class AttributeIterator
             }
             @Override public void Visit (final AttributeGroup aAttributeGroup)
             {
-                for (final INode aGroupAttribute : aAttributeGroup.GetChildren())
+                for (final INode aGroupAttribute : aAttributeGroup.GetAttributes())
                     aTodo.add(aGroupAttribute);
             }
             @Override public void Visit (final AttributeGroupReference aAttributeGroupReference)
