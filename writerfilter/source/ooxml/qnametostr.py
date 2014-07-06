@@ -38,7 +38,6 @@ void QNameToString::init_ooxml()
 """)
 
     def startElement(self, name, attrs):
-        pass
         for k, v in list(attrs.items()):
             if k == "tokenid":
                 if v.startswith("ooxml:"):
