@@ -18,6 +18,8 @@
 
 package com.sun.star.comp.beans;
 
+import java.awt.Container;
+
 /**
  * This interface represents an AWT container factory.
  *
@@ -27,5 +29,10 @@ package com.sun.star.comp.beans;
 
 public interface ContainerFactory
 {
-
+    /**
+     * Creates an AWT container.
+     *
+     * @return An AWT container.
+     */
+    Container createContainer();
 }
