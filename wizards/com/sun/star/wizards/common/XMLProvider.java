@@ -28,5 +28,5 @@ import org.w3c.dom.Node;
 public interface XMLProvider
 {
 
-    Node createDOM(Node parent);
+    public Node createDOM(Node parent);
 }
