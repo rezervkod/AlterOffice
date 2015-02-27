@@ -10,13 +10,13 @@
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   width="24"
-   height="24"
+   width="16"
+   height="16"
    id="svg2"
    version="1.1"
-   inkscape:version="0.48.3.1 r9886"
-   sodipodi:docname="lc_autosum.svg"
-   inkscape:export-filename="/home/alexander/libo/icon-themes/tango_testing/cmd/lc_autosum.png"
+   inkscape:version="0.91 r"
+   sodipodi:docname="sc_autosum.svg"
+   inkscape:export-filename="/home/adolfojb/Escritorio/Disclosure/sc_autosum.png"
    inkscape:export-xdpi="90"
    inkscape:export-ydpi="90">
   <defs
@@ -54,13 +54,14 @@
        gradientUnits="userSpaceOnUse" />
     <linearGradient
        inkscape:collect="always"
-       xlink:href="#linearGradient6977-28-7-5"
+       xlink:href="#linearGradient6977-28-2-3-5-0"
        id="linearGradient3963"
        gradientUnits="userSpaceOnUse"
        x1="0.94149542"
        y1="1013.7027"
        x2="28.175068"
-       y2="1059.0797" />
+       y2="1059.0797"
+       gradientTransform="matrix(0.68485992,0,0,0.65140447,0.6770516,366.75368)" />
     <linearGradient
        id="linearGradient4114">
       <stop
@@ -1133,6 +1134,17 @@
        y1="1040.3611"
        x2="22"
        y2="1040.3611" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient5528"
+       id="radialGradient4341"
+       cx="9.25"
+       cy="1046.4108"
+       fx="9.25"
+       fy="1046.4108"
+       r="4.5000405"
+       gradientTransform="matrix(1.3697198,0,0,1.8085639,-2.7909734,-848.03273)"
+       gradientUnits="userSpaceOnUse" />
   </defs>
   <sodipodi:namedview
      id="base"
@@ -1141,20 +1153,21 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1"
-     inkscape:cx="10.690619"
-     inkscape:cy="10.233597"
+     inkscape:zoom="22.295895"
+     inkscape:cx="6.4175468"
+     inkscape:cy="12.821639"
      inkscape:document-units="px"
      inkscape:current-layer="text2985"
-     showgrid="false"
+     showgrid="true"
      inkscape:snap-global="true"
-     showborder="false"
-     inkscape:showpageshadow="false"
-     inkscape:window-width="1366"
-     inkscape:window-height="714"
-     inkscape:window-x="0"
-     inkscape:window-y="28"
-     inkscape:window-maximized="1">
+     showborder="true"
+     inkscape:showpageshadow="true"
+     inkscape:window-width="1301"
+     inkscape:window-height="744"
+     inkscape:window-x="65"
+     inkscape:window-y="24"
+     inkscape:window-maximized="1"
+     borderlayer="true">
     <inkscape:grid
        type="xygrid"
        id="grid2989"
@@ -1179,14 +1192,14 @@
      inkscape:label="Ebene 1"
      inkscape:groupmode="layer"
      id="layer1"
-     transform="translate(0,-1028.3622)">
+     transform="translate(0,-1036.3622)">
     <g
-       style="font-size:38.99686432000000025px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:url(#linearGradient3961);fill-opacity:1.0;stroke:none;font-family:Sans"
+       style="font-style:normal;font-weight:normal;font-size:38.99686432px;line-height:125%;font-family:Sans;letter-spacing:0px;word-spacing:0px;fill:url(#linearGradient3961);fill-opacity:1;stroke:none"
        id="text2985"
        transform="translate(-2,0)">
       <path
-         d="m 22,1052.3622 -17,0 0,-1 8,-12 -7.9963785,-10.1734 0,-0.8188 L 22,1028.36 l 0,7.0022 -2,0 c 0,-1.9978 -2,-3.9978 -3,-3.9978 l -6,0 6,8 -7,10 7,0 c 1,0 3,-2 3,-4.0022 l 2,0 z"
-         style="font-variant:normal;font-stretch:normal;fill:url(#linearGradient3963);fill-opacity:1;font-family:GentiumAlt;-inkscape-font-specification:GentiumAlt"
+         d="m 15.743971,1052.2671 -11.6426199,0 0,-0.6515 5.4788785,-7.8167 -5.4763981,-6.627 0,-0.5334 11.6401395,0 0,4.5613 -1.36972,0 c 0,-1.3014 -1.36972,-2.6043 -2.05458,-2.6043 l -4.1091604,0 4.1091604,5.2113 -4.7940202,6.514 4.7940202,0 c 0.68486,0 2.05458,-1.3028 2.05458,-2.607 l 1.36972,0 z"
+         style="font-variant:normal;font-stretch:normal;font-family:GentiumAlt;-inkscape-font-specification:GentiumAlt;fill:url(#linearGradient3963);fill-opacity:1;stroke-width:1;stroke-miterlimit:0;stroke-dasharray:none"
          id="path2992"
          inkscape:connector-curvature="0"
          sodipodi:nodetypes="ccccccccccccccccc" />
@@ -1194,8 +1207,8 @@
          sodipodi:nodetypes="ccccccccccccccccc"
          inkscape:connector-curvature="0"
          id="path3969"
-         style="font-variant:normal;font-stretch:normal;opacity:0.3;fill:none;stroke:#000000;stroke-width:1;stroke-opacity:1;font-family:GentiumAlt;-inkscape-font-specification:GentiumAlt"
-         d="M 21.500191,1051.9062 5.5,1051.8622 l 0,-0.3384 8.138472,-12.1284 -8.129371,-10.3264 0,-0.1566 15.99109,-0.01 0,6.0034 -1.059852,-0.022 c -0.09879,-1.7663 -2.189654,-4.1586 -3.578382,-4.0344 l -6.8693083,0.01 6.3732003,8.537 -7.2440787,10.4797 8.1600307,2e-4 c 2.133386,-0.7845 2.978569,-2.8932 3.189808,-4.0003 0.919915,0 1.028583,9e-4 1.028583,9e-4 z" />
+         style="font-variant:normal;font-stretch:normal;font-family:GentiumAlt;-inkscape-font-specification:GentiumAlt;opacity:0.35199998;fill:url(#radialGradient4341);fill-opacity:1;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:0;stroke-dasharray:none;stroke-opacity:1"
+         d="M 15.35787,1051.9552 4.4,1051.9262 l 0,-0.2202 5.5737026,-7.8988 -5.5674697,-6.7248 0,-0.1018 10.9516371,0 0,3.9099 -0.72585,-0.014 c -0.06765,-1.1504 -1.499602,-2.7083 -2.450685,-2.6276 l -4.7045051,0 4.3647411,5.5597 -4.9611701,6.8251 5.5884671,0 c 1.461068,-0.5109 2.039899,-1.8841 2.184568,-2.6051 0.630013,0 0.704434,6e-4 0.704434,6e-4 z" />
     </g>
   </g>
   <style
