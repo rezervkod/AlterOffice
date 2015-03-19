@@ -22,7 +22,7 @@
 
 #include <rtl/ref.hxx>
 
-#include "cairo_cairo.hxx"
+#include <vcl/cairo.hxx>
 
 namespace cairocanvas
 {
