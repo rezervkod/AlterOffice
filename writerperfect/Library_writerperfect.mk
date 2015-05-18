@@ -37,9 +37,11 @@ $(eval $(call gb_Library_use_libraries,writerperfect,\
 	cppuhelper \
 	sal \
 	sot \
+	svx \
 	tl \
 	ucbhelper \
 	utl \
+	vcl \
 	xo \
 	$(gb_UWINAPI) \
 ))
@@ -47,6 +49,7 @@ $(eval $(call gb_Library_use_libraries,writerperfect,\
 $(eval $(call gb_Library_add_exception_objects,writerperfect,\
 	writerperfect/source/common/DirectoryStream \
 	writerperfect/source/common/DocumentHandler \
+	writerperfect/source/common/WPFTEncodingDialog \
 	writerperfect/source/common/WPXSvInputStream \
 ))
 
