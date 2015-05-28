@@ -26,7 +26,10 @@ $(eval $(call gb_Module_add_targets,toolkit,\
 ifneq ($(OOO_JUNIT_JAR),)
 $(eval $(call gb_Module_add_subsequentcheck_targets,toolkit,\
     JunitTest_toolkit_complex \
-    JunitTest_toolkit_unoapi \
+    JunitTest_toolkit_unoapi_1 \
+    JunitTest_toolkit_unoapi_2 \
+    JunitTest_toolkit_unoapi_3 \
+    JunitTest_toolkit_unoapi_4 \
 ))
 endif
 
