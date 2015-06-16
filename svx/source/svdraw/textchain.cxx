@@ -37,3 +37,4 @@ bool TextChain::GetLinksHaveMergeableFirstPara(SdrTextObj *pPrevLink, SdrTextObj
 {
 
 }
+/* vim:set shiftwidth=4 softtabstop=4 expandtab: */
