@@ -24,30 +24,21 @@
 #include "precompiled_cppu.hxx"
 #include "sal/config.h"
 
-#include "testshl/simpleheader.hxx"
 #include "sal/types.h"
 
 #include "Rec.hpp"
+#include "gtest/gtest.h"
 
 namespace
 {
 
-class Test: public CppUnit::TestFixture {
+class Test: public ::testing::Test {
 
 public:
-    void testRecursion();
-
-    CPPUNIT_TEST_SUITE(Test);
-    CPPUNIT_TEST(testRecursion);
-    CPPUNIT_TEST_SUITE_END();
 };
 
-void Test::testRecursion() {
-    CPPUNIT_ASSERT_EQUAL(static_cast< sal_Int32 >(0), Rec().x.getLength());
+TEST_F(Test, testRecursion) {
+    ASSERT_EQ(static_cast< sal_Int32 >(0), Rec().x.getLength());
 }
 
-CPPUNIT_TEST_SUITE_NAMED_REGISTRATION(Test, "tests");
-
 }
-
-NOADDITIONAL;
