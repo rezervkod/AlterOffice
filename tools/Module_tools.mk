@@ -34,4 +34,10 @@ $(eval $(call gb_Module_add_targets,tools,\
     StaticLibrary_ooopathutils \
 ))
 
+ifeq ($(ENABLE_UNIT_TESTS),YES)
+$(eval $(call gb_Module_add_check_targets,tools,\
+    GoogleTest_tools_fractiontest \
+))
+endif
+
 # vim: set noet sw=4 ts=4:
