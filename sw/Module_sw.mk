@@ -36,6 +36,13 @@ $(eval $(call gb_Module_add_targets,sw,\
 ))
 
 
+ifeq ($(ENABLE_UNIT_TESTS),YES)
+$(eval $(call gb_Module_add_check_targets,sw,\
+    GoogleTest_sw_bigpointerarray \
+))
+endif
+
+
 ifneq ($(OOO_JUNIT_JAR),)
 $(eval $(call gb_Module_add_subsequentcheck_targets,sw,\
     JunitTest_sw_complex \
