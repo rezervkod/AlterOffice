@@ -31,6 +31,12 @@ $(eval $(call gb_Module_add_targets,svl,\
     Package_inc \
 ))
 
+ifeq ($(ENABLE_UNIT_TESTS),YES)
+$(eval $(call gb_Module_add_check_targets,svl,\
+    GoogleTest_svl_urihelper \
+))
+endif
+
 ifneq ($(OOO_JUNIT_JAR),)
 $(eval $(call gb_Module_add_subsequentcheck_targets,svl,\
     JunitTest_svl_complex \
