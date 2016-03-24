@@ -27,5 +27,5 @@ using namespace std;
 
 void convert_prop::doExecute()
 {
-    throw l10nMem::showError(string("convert_prop::execute not implemented"));
+//    throw l10nMem::showError(string("convert_prop::execute not implemented"));
 }
