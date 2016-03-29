@@ -7,7 +7,12 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+#include <vcl/uitest/factory.hxx>
+
+#include <tools/wintypes.hxx>
+
 #include <memory>
+#include <map>
 
 namespace vcl
 {
@@ -22,6 +27,8 @@ class UITestWrapperFactory
 {
 public:
     static std::unique_ptr<UIObject> createObject(vcl::Window* pWindow);
+
+    static std::map<WindowType, FactoryFunction> aFactoryMap;
 };
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
