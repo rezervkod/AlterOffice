@@ -13,4 +13,5 @@ $(eval $(call gb_Module_Module,uitest))
 $(eval $(call gb_Module_add_uicheck_targets,uitest,\
     UITest_calc_demo \
     UITest_writer_demo \
+    UITest_impress_demo \
 ))
