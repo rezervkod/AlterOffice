@@ -11,6 +11,8 @@ from helper import mkPropertyValues
 
 from uihelper.calc import enter_text_to_cell
 
+from UITestCase import UITestCase
+
 import time
 
 try:
@@ -23,43 +25,37 @@ except ImportError:
     print("URE_BOOTSTRAP=file:///installation/opt/program/fundamentalrc")
     raise
 
-def input(xContext):
-    xUITest = xContext.ServiceManager.createInstanceWithContext(
-            "org.libreoffice.uitest.UITest", xContext)
+class GridWindowTest(UITestCase):
 
-    ui_test = UITest(xUITest, xContext)
+    def test_input(self):
 
-    ui_test.create_doc_in_start_center("calc")
-    xTopWindow = xUITest.getTopFocusWindow()
+        self.ui_test.create_doc_in_start_center("calc")
+        xTopWindow = self.xUITest.getTopFocusWindow()
 
-    xGridWindow = xTopWindow.getChild("grid_window")
+        xGridWindow = xTopWindow.getChild("grid_window")
 
-    enter_text_to_cell(xGridWindow, "C3", "=A1")
-    enter_text_to_cell(xGridWindow, "A1", "2")
+        enter_text_to_cell(xGridWindow, "C3", "=A1")
+        enter_text_to_cell(xGridWindow, "A1", "2")
 
-    time.sleep(2)
+        time.sleep(2)
 
-    ui_test.close_doc()
+        self.ui_test.close_doc()
 
-def special_keys(xContext):
-    xUITest = xContext.ServiceManager.createInstanceWithContext(
-            "org.libreoffice.uitest.UITest", xContext)
+    def test_special_keys(self):
 
-    ui_test = UITest(xUITest, xContext)
+        self.ui_test.create_doc_in_start_center("calc")
+        xTopWindow = self.xUITest.getTopFocusWindow()
 
-    ui_test.create_doc_in_start_center("calc")
-    xTopWindow = xUITest.getTopFocusWindow()
+        xGridWindow = xTopWindow.getChild("grid_window")
 
-    xGridWindow = xTopWindow.getChild("grid_window")
+        selectProps = mkPropertyValues({"CELL": "C3"})
+        xGridWindow.executeAction("SELECT", selectProps)
 
-    selectProps = mkPropertyValues({"CELL": "C3"})
-    xGridWindow.executeAction("SELECT", selectProps)
+        typeProps = mkPropertyValues({"KEYCODE": "CTRL+DOWN"})
+        xGridWindow.executeAction("TYPE", typeProps)
 
-    typeProps = mkPropertyValues({"KEYCODE": "CTRL+DOWN"})
-    xGridWindow.executeAction("TYPE", typeProps)
+        time.sleep(2)
 
-    time.sleep(2)
-
-    ui_test.close_doc()
+        self.ui_test.close_doc()
 
 # vim:set shiftwidth=4 softtabstop=4 expandtab: */
