@@ -11,55 +11,12 @@
 #include <test/screenshot_test.hxx>
 #include <rtl/strbuf.hxx>
 #include <osl/file.hxx>
-//#include <com/sun/star/lang/XComponent.hpp>
-//#include <com/sun/star/drawing/XDrawPagesSupplier.hpp>
-//#include <com/sun/star/presentation/AnimationEffect.hpp>
-//#include <com/sun/star/presentation/ClickAction.hpp>
-
 #include <sfx2/app.hxx>
-//#include <sfx2/docfilt.hxx>
-//#include <sfx2/docfile.hxx>
-//#include <sfx2/sfxmodelfactory.hxx>
-//#include <svl/stritem.hxx>
-//#include <svl/aeitem.hxx>
-//#include <editeng/colritem.hxx>
-//#include <svx/svdtext.hxx>
-//#include <svx/svdotext.hxx>
-//#include <vcl/sound.hxx>
-
-//#include "drawdoc.hxx"
-//#include "../source/ui/inc/DrawDocShell.hxx"
-
-// #include <osl/process.h>
-// #include <osl/thread.h>
-// #include <osl/file.hxx>
-
-// #include "sdabstdlg.hxx"
-// #include <vcl/pngwrite.hxx>
-// #include "unomodel.hxx"
-// #include "ViewShell.hxx"
-// #include "Window.hxx"
-// #include "drawview.hxx"
-// #include "DrawViewShell.hxx"
-// #include <app.hrc>
-// #include "stlsheet.hxx"
-// #include "sdattr.hrc"
-// #include "strings.hrc"
-// #include "sdresid.hxx"
-// #include "sdattr.hxx"
-// #include "prltempl.hrc"
-
-//#include <comphelper/servicehelper.hxx>
-//#include <com/sun/star/frame/Desktop.hpp>
-//#include <com/sun/star/frame/XDesktop2.hpp>
-//#include <comphelper/processfactory.hxx>
-//#include <unotest/macros_test.hxx>
-
 #include <vcl/abstdlg.hxx>
 
 using namespace ::com::sun::star;
 
-/// Test opening a dialog in sd
+/// Test opening a dialog in sw
 class SwDialogsTest : public ScreenshotTest
 {
 private:
