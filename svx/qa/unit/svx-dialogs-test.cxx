@@ -137,7 +137,7 @@ void SvxDialogsTest::openAnyDialog()
         //
         // Take any example here, it's only for demonstration - using
         // even a known one to demonstrate the fallback possibility
-        const OString aUIXMLDescription("modules/swriter/ui/abstractdialog.ui");
+        const OString aUIXMLDescription("svx/ui/textcontrolchardialog.ui");
 
         dumpDialogToPath(aUIXMLDescription);
     }
