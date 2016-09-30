@@ -30,6 +30,8 @@ public:
     virtual void execute(const OUString& rAction,
             const StringMap& rParameters) override;
 
+    virtual std::unique_ptr<UIObject> get_child(const OUString& rID) override;
+
     virtual std::set<OUString> get_children() const override;
 
     static std::unique_ptr<UIObject> create(vcl::Window* pWindow);
@@ -41,10 +43,6 @@ protected:
 private:
 
     VclPtr<sd::Window> mxWindow;
-
-    sd::DrawViewShell* getViewShell() const;
-
-    SdrObject* getObject(const OUString& rName);
 
     SdrPageView* getPageView();
 };
