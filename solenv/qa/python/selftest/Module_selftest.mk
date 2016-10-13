@@ -12,6 +12,7 @@ $(eval $(call gb_Module_Module,gbuildtoidetest))
 $(eval $(call gb_Module_add_targets,gbuildtoidetest,\
 	Library_gbuildselftestdep \
 	Library_gbuildselftest \
+	Executable_gbuildselftestexe \
 ))
 
 # vim: set shiftwidth=4 tabstop=4 noexpandtab:
