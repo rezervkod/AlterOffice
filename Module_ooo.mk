@@ -38,6 +38,7 @@ $(eval $(call gb_Module_add_moduledirs,ooo,\
     idl \
     io \
     linguistic \
+    o3tl \
     offapi \
     oovbaapi \
     oox \
