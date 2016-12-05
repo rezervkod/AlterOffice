@@ -66,6 +66,7 @@ $(eval $(call gb_Module_add_moduledirs,ooo,\
     vcl \
     wizards \
     writerfilter \
+    x11_extensions \
     xmloff \
     xmlreader \
     xmlscript \
