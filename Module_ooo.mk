@@ -28,6 +28,7 @@ $(eval $(call gb_Module_add_moduledirs,ooo,\
     animations \
     basebmp \
     basegfx \
+    binaryurp \
     canvas \
     comphelper \
     cppcanvas \
