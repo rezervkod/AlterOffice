@@ -31,6 +31,7 @@ $(eval $(call gb_Module_add_moduledirs,ooo,\
     binaryurp \
     canvas \
     comphelper \
+    configmgr \
     cppcanvas \
     dbaccess \
     drawinglayer \
