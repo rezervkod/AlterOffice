@@ -50,6 +50,7 @@ $(eval $(call gb_Module_add_moduledirs,ooo,\
     padmin \
     package \
     reportdesign \
+    remotebridges \
     sax \
     sd \
     sfx2 \
