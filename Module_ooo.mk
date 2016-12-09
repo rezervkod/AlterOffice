@@ -42,6 +42,7 @@ $(eval $(call gb_Module_add_moduledirs,ooo,\
     framework \
     idl \
     io \
+    javaunohelper \
     linguistic \
     o3tl \
     offapi \
