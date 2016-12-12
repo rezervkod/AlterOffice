@@ -72,6 +72,7 @@ $(eval $(call gb_Module_add_moduledirs,ooo,\
     uui \
     vbahelper \
     vcl \
+    udm \
     wizards \
     writerfilter \
     x11_extensions \
