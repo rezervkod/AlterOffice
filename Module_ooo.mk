@@ -26,6 +26,7 @@ $(eval $(call gb_Module_Module,ooo))
 $(eval $(call gb_Module_add_moduledirs,ooo,\
     MathMLDTD \
     animations \
+    automation \
     avmedia \
     basebmp \
     basegfx \

@@ -23,9 +23,11 @@
 #ifndef AUTOMATION_HXX
 #define AUTOMATION_HXX
 
+#include <automation/automationdllapi.h>
+
 class ImplRemoteControl;
 
-class RemoteControl
+class AUTOMATION_DLLPUBLIC RemoteControl
 {
     ImplRemoteControl* pImpl;
 public:
