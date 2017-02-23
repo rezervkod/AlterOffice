@@ -16,7 +16,7 @@ class LOkit
 {
     init()
     {
-        
+        LOkit_Init()
     }
 
 
