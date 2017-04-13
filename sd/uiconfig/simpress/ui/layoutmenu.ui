@@ -9,7 +9,7 @@
       <object class="GtkMenuItem" id="apply">
         <property name="visible">True</property>
         <property name="can_focus">False</property>
-        <property name="label" translatable="yes">Apply to ~Selected Slides</property>
+        <property name="label" translatable="yes">Apply to _Selected Slides</property>
         <property name="use_underline">True</property>
       </object>
     </child>
