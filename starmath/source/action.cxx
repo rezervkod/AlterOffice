@@ -21,7 +21,7 @@
 #include "smdll.hxx"
 #include "document.hxx"
 #include "starmath.hrc"
-
+#include "strings.hxx"
 
 SmFormatAction::SmFormatAction(SmDocShell *pDocSh,
                                const SmFormat& rOldFormat,
@@ -49,8 +49,7 @@ void SmFormatAction::Repeat(SfxRepeatTarget& rDocSh)
 
 OUString SmFormatAction::GetComment() const
 {
-    return SmResId(RID_UNDOFORMATNAME).toString();
+    return OUString(RID_UNDOFORMATNAME);
 }
-
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
