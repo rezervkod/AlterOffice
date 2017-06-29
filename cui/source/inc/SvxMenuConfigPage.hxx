@@ -19,8 +19,6 @@
 #ifndef INCLUDED_CUI_SOURCE_INC_SVXMENUCONFIGPAGE_HXX
 #define INCLUDED_CUI_SOURCE_INC_SVXMENUCONFIGPAGE_HXX
 
-#endif // INCLUDED_CUI_SOURCE_INC_SVXMENUCONFIGPAGE_HXX
-
 #include <vcl/fixed.hxx>
 #include <vcl/group.hxx>
 #include <vcl/layout.hxx>
@@ -83,5 +81,7 @@ public:
         const OUString& aModuleId,
         bool docConfig ) override;
 };
+
+#endif // INCLUDED_CUI_SOURCE_INC_SVXMENUCONFIGPAGE_HXX
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
