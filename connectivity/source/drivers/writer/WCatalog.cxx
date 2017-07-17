@@ -18,6 +18,7 @@
  */
 
 #include "writer/WCatalog.hxx"
+#include "writer/WTables.hxx"
 
 #include <com/sun/star/sdbc/XRow.hpp>
 #include <com/sun/star/sdbc/XResultSet.hpp>
@@ -53,7 +54,7 @@ void OWriterCatalog::refreshTables()
     if (m_pTables)
         m_pTables->reFill(aVector);
     else
-        SAL_WARN("connectivity.writer", "TODO implement OWriterCatalog::refreshTables()");
+        m_pTables = new OWriterTables(m_xMetaData, *this, m_aMutex, aVector);
 }
 
 } // namespace writer
