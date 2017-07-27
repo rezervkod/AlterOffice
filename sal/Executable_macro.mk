@@ -26,6 +26,6 @@ $(eval $(call gb_Executable_add_exception_objects,macro,\
     sal/workben/macro \
 ))
 
-$(call gb_Executable_get_clean_target,maro) :
+$(call gb_Executable_get_clean_target,macro) :
 	rm -f $(WORKDIR)/LinkTarget/Executable/macro
 # vim: set ts=4 sw=4 et:
