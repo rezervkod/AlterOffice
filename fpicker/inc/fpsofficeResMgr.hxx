@@ -9,34 +9,12 @@
 #ifndef INCLUDED_FPICKER_SOURCE_OFFICE_FPSOFFICERESMGR_HXX
 #define INCLUDED_FPICKER_SOURCE_OFFICE_FPSOFFICERESMGR_HXX
 
-#include <rtl/instance.hxx>
-#include <osl/getglobalmutex.hxx>
 #include <unotools/resmgr.hxx>
-#include <vcl/settings.hxx>
-#include <vcl/svapp.hxx>
-
-namespace fpicker
-{
-    struct ResLocaleHolder
-    {
-        std::locale* operator ()()
-        {
-            return new std::locale(Translate::Create("fps"));
-        }
-
-        static std::locale* getOrCreate()
-        {
-            return rtl_Instance<
-                std::locale, ResLocaleHolder,
-                osl::MutexGuard, osl::GetGlobalMutex >::create (
-                    ResLocaleHolder(), osl::GetGlobalMutex());
-        }
-    };
-}
 
 inline OUString FpsResId(const char* pId)
 {
-    return Translate::get(pId, *fpicker::ResLocaleHolder::getOrCreate());
+    static std::locale loc = Translate::Create("fps");
+    return Translate::get(pId, loc);
 };
 
 #endif
