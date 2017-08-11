@@ -10,16 +10,22 @@
 #ifndef INCLUDED_WRITERPERFECT_SOURCE_WRITER_EXP_XMLIMP_HXX
 #define INCLUDED_WRITERPERFECT_SOURCE_WRITER_EXP_XMLIMP_HXX
 
-#include <cppuhelper/implbase.hxx>
+#include <memory>
+#include <stack>
 
 #include <librevenge/librevenge.h>
 
 #include <com/sun/star/xml/sax/XDocumentHandler.hpp>
 
+#include <cppuhelper/implbase.hxx>
+#include <rtl/ref.hxx>
+
 namespace writerperfect
 {
 namespace exp
 {
+
+class XMLImportContext;
 
 /// ODT export feeds this class to make librevenge calls.
 class XMLImport : public cppu::WeakImplHelper
@@ -28,10 +34,14 @@ class XMLImport : public cppu::WeakImplHelper
     >
 {
     librevenge::RVNGTextInterface &mrGenerator;
-    bool mbParagraphOpened = false;
+    std::stack< rtl::Reference<XMLImportContext> > maContexts;
 
 public:
     XMLImport(librevenge::RVNGTextInterface &rGenerator);
+
+    XMLImportContext *CreateContext(const OUString &rName, const css::uno::Reference<css::xml::sax::XAttributeList> &xAttribs);
+
+    librevenge::RVNGTextInterface &GetGenerator() const;
 
     // XDocumentHandler
     void SAL_CALL startDocument() override;
