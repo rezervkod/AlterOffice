@@ -21,7 +21,8 @@
 
 
 
-.INCLUDE : target.mk
+#.INCLUDE : target.mk
+.INCLUDE : ant.mk
 
 COMPONENT_CONFIG_SCHEMA*=$(TARGET).xcs
 
