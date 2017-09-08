@@ -11,6 +11,7 @@
 
 #include "txtparai.hxx"
 #include "xmltbli.hxx"
+#include "XMLSectionContext.hxx"
 
 using namespace com::sun::star;
 
@@ -26,10 +27,17 @@ XMLBodyContentContext::XMLBodyContentContext(XMLImport &rImport)
 
 XMLImportContext *XMLBodyContentContext::CreateChildContext(const OUString &rName, const css::uno::Reference<css::xml::sax::XAttributeList> &/*xAttribs*/)
 {
+    return CreateTextChildContext(mrImport, rName);
+}
+
+XMLImportContext *CreateTextChildContext(XMLImport &rImport, const OUString &rName)
+{
     if (rName == "text:p" || rName == "text:h")
-        return new XMLParaContext(mrImport);
+        return new XMLParaContext(rImport);
+    if (rName == "text:section")
+        return new XMLSectionContext(rImport);
     if (rName == "table:table")
-        return new XMLTableContext(mrImport);
+        return new XMLTableContext(rImport);
     return nullptr;
 }
 
