@@ -28,8 +28,7 @@
 #include <vcl/floatwin.hxx>
 #include <vcl/toolbox.hxx>
 #include <sfx2/tbxctrl.hxx>
-
-class Popup;
+#include "NotebookbarPopup.hxx"
 
 class SFX2_DLLPUBLIC DropdownBox : public VclHBox,
                                    public vcl::IPrioritable
@@ -37,7 +36,7 @@ class SFX2_DLLPUBLIC DropdownBox : public VclHBox,
 private:
     bool m_bInFullView;
     VclPtr<PushButton> m_pButton;
-    VclPtr<Popup> m_pPopup;
+    VclPtr<NotebookbarPopup> m_pPopup;
 
 public:
     explicit DropdownBox(vcl::Window *pParent);
@@ -46,6 +45,7 @@ public:
 
     void HideContent() override;
     void ShowContent() override;
+    bool IsHidden() override;
 
 private:
     DECL_LINK(PBClickHdl, Button*, void);
