@@ -8,12 +8,26 @@
  *
  */
 
-#include <bitmapfilter.hxx>
+#include <vcl/BitmapFilter.hxx>
 
 BitmapFilter::BitmapFilter()
 {}
 
 BitmapFilter::~BitmapFilter()
 {}
+
+bool BitmapFilter::Filter(BitmapEx &rBmpEx, BitmapFilter &&rFilter)
+{
+    BitmapEx aTmpBmpEx(rFilter.execute(rBmpEx));
+
+    if (aTmpBmpEx.IsEmpty())
+    {
+        SAL_WARN("vcl.gdi", "Bitmap filter failed");
+        return false;
+    }
+
+    rBmpEx = aTmpBmpEx;
+    return true;
+}
 
 /* vim:set shiftwidth=4 softtabstop=4 expandtab: */
