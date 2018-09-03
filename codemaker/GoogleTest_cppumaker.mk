@@ -32,7 +32,7 @@ $(eval $(call gb_GoogleTest_set_include,cppumaker_test,\
 	-I$(SRCDIR)/codemaker/inc/pch \
 ))
 
-$(eval $(call gb_GoogleTest_set_private_api,cppumaker_test,\
+$(eval $(call gb_GoogleTest_set_private_api,cppumaker_test,$(OUTDIR)/bin/udkapi.rdb,\
 	$(SRCDIR)/codemaker/test/cppumaker/types.idl \
 ))
 
