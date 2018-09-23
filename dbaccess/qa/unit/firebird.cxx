@@ -42,11 +42,7 @@ public:
  */
 void FirebirdTest::testEmptyDBConnection()
 {
-#ifdef OSL_BIGENDIAN
-// FIXME
-#else
-    auto const tmp = createTempCopy("firebird_empty_le.odb");
-#endif
+    auto const tmp = createTempCopy("firebird_empty.odb");
     uno::Reference< XOfficeDatabaseDocument > xDocument =
         getDocumentForUrl(tmp.GetURL());
 
@@ -61,12 +57,8 @@ void FirebirdTest::testEmptyDBConnection()
  */
 void FirebirdTest::testIntegerDatabase()
 {
-#ifdef OSL_BIGENDIAN
-// FIXME
-#else
     uno::Reference< XOfficeDatabaseDocument > xDocument =
-        getDocumentForFileName("firebird_integer_le_ods12.odb");
-#endif
+        getDocumentForFileName("firebird_integer_ods12.odb");
 
     uno::Reference< XConnection > xConnection =
         getConnectionForDocument(xDocument);
