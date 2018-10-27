@@ -20,64 +20,27 @@
 #ifndef INCLUDED_VCL_GLYPHITEM_HXX
 #define INCLUDED_VCL_GLYPHITEM_HXX
 
-#include <rtl/ref.hxx>
-#include <tools/gen.hxx>
-#include <vcl/dllapi.h>
-
-class LogicalFontInstance;
-
 typedef sal_uInt16 sal_GlyphId;
 
-struct VCL_DLLPUBLIC GlyphItem
+struct GlyphItem;
+class SalLayoutGlyphsImpl;
+
+class VCL_DLLPUBLIC SalLayoutGlyphs final
 {
-    int m_nFlags;
-    int m_nCharPos; // index in string
-    int m_nCharCount; // number of characters m_aking up this glyph
+    friend class SalLayoutGlyphsImpl;
+    SalLayoutGlyphsImpl* m_pImpl;
 
-    int m_nOrigWidth; // original glyph width
-    int m_nNewWidth; // width after adjustments
-    int m_nXOffset;
+public:
+    SalLayoutGlyphs();
+    SalLayoutGlyphs(const SalLayoutGlyphs&);
+    ~SalLayoutGlyphs();
 
-    sal_GlyphId m_aGlyphId;
-    Point m_aLinearPos; // absolute position of non rotated string
+    SalLayoutGlyphs& operator=(const SalLayoutGlyphs&);
 
-    LogicalFontInstance* m_pFontInstance;
+    SalLayoutGlyphsImpl* Impl() const { return m_pImpl; }
 
-    GlyphItem(int nCharPos, int nCharCount, sal_GlyphId aGlyphId, const Point& rLinearPos,
-              long nFlags, int nOrigWidth, int nXOffset, LogicalFontInstance* pFontInstance)
-        : m_nFlags(nFlags)
-        , m_nCharPos(nCharPos)
-        , m_nCharCount(nCharCount)
-        , m_nOrigWidth(nOrigWidth)
-        , m_nNewWidth(nOrigWidth)
-        , m_nXOffset(nXOffset)
-        , m_aGlyphId(aGlyphId)
-        , m_aLinearPos(rLinearPos)
-        , m_pFontInstance(pFontInstance)
-    {
-        assert(pFontInstance);
-    }
-
-    enum
-    {
-        IS_IN_CLUSTER = 0x001,
-        IS_RTL_GLYPH = 0x002,
-        IS_DIACRITIC = 0x004,
-        IS_VERTICAL = 0x008,
-        IS_SPACING = 0x010,
-        ALLOW_KASHIDA = 0x020,
-        IS_DROPPED = 0x040,
-        IS_CLUSTER_START = 0x080
-    };
-
-    bool IsInCluster() const { return ((m_nFlags & IS_IN_CLUSTER) != 0); }
-    bool IsRTLGlyph() const { return ((m_nFlags & IS_RTL_GLYPH) != 0); }
-    bool IsDiacritic() const { return ((m_nFlags & IS_DIACRITIC) != 0); }
-    bool IsVertical() const { return ((m_nFlags & IS_VERTICAL) != 0); }
-    bool IsSpacing() const { return ((m_nFlags & IS_SPACING) != 0); }
-    bool AllowKashida() const { return ((m_nFlags & ALLOW_KASHIDA) != 0); }
-    bool IsDropped() const { return ((m_nFlags & IS_DROPPED) != 0); }
-    bool IsClusterStart() const { return ((m_nFlags & IS_CLUSTER_START) != 0); }
+    bool empty() const;
+    void clear();
 };
 
 #endif // INCLUDED_VCL_GLYPHITEM_HXX
