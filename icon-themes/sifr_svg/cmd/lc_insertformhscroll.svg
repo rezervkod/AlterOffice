@@ -1,10 +1,10 @@
 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
   <path
-     style="opacity:0.35;fill:#555753"
-     d="M 2 6 C 0.892 6 0 6.892 0 8 L 0 18 C 0 19.108 0.892 20 2 20 L 22 20 C 23.108 20 24 19.108 24 18 L 24 8 C 24 6.892 23.108 6 22 6 L 2 6 z "
+     style="fill:#555753"
+     d="M 0 6 L 0 20 L 24 20 L 24 6 L 0 6 z M 8 9 L 8 17 L 1 13 L 8 9 z M 10 9 L 14 9 L 14 17 L 10 17 L 10 9 z M 16 9 L 23 13 L 16 17 L 16 9 z "
      />
   <path
-     style="fill:#555753"
-     d="m 10,8 -8,5 8,5 z m 4,0 v 10 l 8,-5 z"
+     style="opacity:0.35;fill:#555753"
+     d="M 10 9 L 10 17 L 14 17 L 14 9 L 10 9 z "
      />
 </svg>
