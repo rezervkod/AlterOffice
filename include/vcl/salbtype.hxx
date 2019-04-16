@@ -25,13 +25,7 @@
 #include <vcl/BitmapPalette.hxx>
 #include <vcl/ColorMask.hxx>
 #include <vcl/BitmapBuffer.hxx>
-
-enum class BitmapAccessMode
-{
-    Info,
-    Read,
-    Write
-};
+#include <vcl/BitmapAccessMode.hxx>
 
 #endif // INCLUDED_VCL_SALBTYPE_HXX
 
