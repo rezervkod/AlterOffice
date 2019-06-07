@@ -42,6 +42,10 @@ public:
 
     virtual bool IsMainThread() const override;
 
+    virtual std::unique_ptr<SalVirtualDevice>
+    CreateVirtualDevice(SalGraphics*, long&, long&, DeviceFormat,
+                        const SystemGraphicsData* = nullptr) override;
+
 private:
     virtual SalFrame* CreateFrame(SalFrame* pParent, SalFrameStyleFlags nStyle) override;
 
