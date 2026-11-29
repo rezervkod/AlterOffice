@@ -26,12 +26,9 @@ jobs:
           git config --global user.name "GitHub Actions Mirror"
           git config --global user.email "actions@github.com"
 
-          # Используем oauth2 для авторизации и точный URL, который вы прислали
-          # Обратите внимание: мы НЕ используем переменные для пути, чтобы исключить ошибки
+          # Подключаем ваш репозиторий на Mos.Hub
           git remote add moshub "https://oauth2:${MOSHUB_TOKEN}@hub.mos.ru/rezervkod/AlterOffice.git"
 
-          
-          
-          # Отправляем большие файлы
-          git lfs push --all moshublfs push --all moshub件
-          git lfs push --all moshub
+          # Принудительно отправляем все ветки и теги (обходим ошибку exit code 2)
+          git push --all moshub --force
+          git push --tags moshub --forcesh --all moshub
