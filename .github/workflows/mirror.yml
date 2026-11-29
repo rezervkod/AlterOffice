@@ -30,8 +30,7 @@ jobs:
           # Обратите внимание: мы НЕ используем переменные для пути, чтобы исключить ошибки
           git remote add moshub "https://oauth2:${MOSHUB_TOKEN}@hub.mos.ru/rezervkod/AlterOffice.git"
 
-          # Отправляем все ветки, теги и историю
-          git push --mirror moshub
+          
           
           # Отправляем большие файлы
           git lfs push --all moshublfs push --all moshub件
