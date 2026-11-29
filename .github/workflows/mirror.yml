@@ -19,15 +19,22 @@ jobs:
         run: |
           git lfs fetch --all
 
-      - name: Push to Mos.Hub
+      - name: Push to Mos.Hub via full URL
         env:
           MOSHUB_TOKEN: ${{ secrets.MOSHUB_TOKEN }}
-          MOSHUB_REPO: ${{ secrets.MOSHUB_REPO }}
+          # 这里我们直接在脚本里拼死路径，确保和你 Mos.Hub 上的完全一致
         run: |
           git config --global user.name "GitHub Actions Mirror"
           git config --global user.email "actions@github.com"
-
-          git remote add moshub "https://x-access-token:${MOSHUB_TOKEN}@hub.mos.ru/${MOSHUB_REPO}.git"
-
+          
+          # 关键修改：使用 oauth2 作为用户名，并直接拼接完整的多级路径
+          # 注意：这里我们不再依赖 MOSHUB_REPO 变量，而是直接写死路径，避免变量拼接出错
+          REMOTE_URL="https://oauth2:${MOSHUB_TOKEN}@hub.mos.ru/rezervkod-store/Office/AlterOffice.git"
+          
+          git remote add moshub "$REMOTE_URL"
+          
+          # 先尝试推送分支和标签
           git push --mirror moshub
+          
+          # 再推送大文件
           git lfs push --all moshub
