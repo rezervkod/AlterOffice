@@ -22,19 +22,17 @@ jobs:
       - name: Push to Mos.Hub
         env:
           MOSHUB_TOKEN: ${{ secrets.MOSHUB_TOKEN }}
-          MOSHUB_REPO: ${{ secrets.MOSHUB_REPO }}
         run: |
           git config --global user.name "GitHub Actions Mirror"
           git config --global user.email "actions@github.com"
 
-          # Using oauth2 is the standard for GitLab-based systems like Mos.Hub
-          REMOTE_URL="https://oauth2:${MOSHUB_TOKEN}@hub.mos.ru/${MOSHUB_REPO}.git"
-          
-          git remote add moshub "$REMOTE_URL"
+          # Используем oauth2 для авторизации и точный URL, который вы прислали
+          # Обратите внимание: мы НЕ используем переменные для пути, чтобы исключить ошибки
+          git remote add moshub "https://oauth2:${MOSHUB_TOKEN}@hub.mos.ru/rezervkod/AlterOffice.git"
 
-          # Push all branches and tags
+          # Отправляем все ветки, теги и историю
           git push --mirror moshub
           
-          # Push all LFS files
-          git lfs push --all moshub件
+          # Отправляем большие файлы
+          git lfs push --all moshublfs push --all moshub件
           git lfs push --all moshub
