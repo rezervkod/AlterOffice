@@ -1,0 +1,57 @@
+name: Диагностика и лечение истории
+
+on:
+  workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  heal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Лечение истории
+        run: |
+          pip install git-filter-repo
+          cat > /tmp/cb.py <<'CBEOF'
+          def _ts(value):
+              try:
+                  if isinstance(value, bytes):
+                      value = value.decode("utf-8", "ignore")
+                  return int(value.split()[0])
+              except Exception:
+                  return 0
+
+          cap = 4102444800
+
+          def clean_name(name):
+              if not name:
+                  return b"unknown"
+              return name.replace(b"<", b"(").replace(b">", b")").strip()
+
+          def clean_email(email):
+              if not email:
+                  return b"unknown@example.com"
+              return email.replace(b"<", b"").replace(b">", b"").strip()
+
+          commit.author_name = clean_name(commit.author_name)
+          commit.committer_name = clean_name(commit.committer_name)
+          commit.author_email = clean_email(commit.author_email)
+          commit.committer_email = clean_email(commit.committer_email)
+
+          if _ts(commit.author_date) > cap or _ts(commit.author_date) <= 0:
+              commit.author_date = b"1600000000 +0000"
+          if _ts(commit.committer_date) > cap or _ts(commit.committer_date) <= 0:
+              commit.committer_date = b"1600000000 +0000"
+          CBEOF
+          git filter-repo --force --strip-blobs-bigger-than 90M --commit-callback "$(cat /tmp/cb.py)" || echo "Фильтр не потребовался"
+
+      - name: Пуш исправленной истории
+        run: |
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin --all
+          git push --force origin --tags
